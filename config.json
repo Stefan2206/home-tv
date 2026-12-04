@@ -6,7 +6,7 @@
   ],
   "favorites": [
     {"name": "RTL", "tvg_ids": ["RTL.de"], "aliases": ["RTL", "RTL Germany"]},
-    {"name": "RTL2", "tvg_ids": ["RTLZwei.de"], "aliases": ["RTL2", "RTL Zwei"]},
+    {"name": "RTL Zwei Schweiz (540p)", "tvg_ids": ["RTLZwei.de@Schweiz"], "aliases": []},
     {"name": "RTLup", "tvg_ids": ["RTLup.de"], "aliases": ["RTLup"]},
     {"name": "SAT.1", "tvg_ids": ["SAT1.de"], "aliases": ["SAT.1", "Sat 1"]},
     {"name": "VOX", "tvg_ids": ["VOX.de"], "aliases": ["VOX"]},
