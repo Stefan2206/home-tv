@@ -69,6 +69,14 @@ def quality(channel: Channel) -> str:
 
 
 def preference(channel: Channel) -> tuple[int, int, int, int]:
+    # This variant played in the user's IPTVX test in Dubai without a VPN.
+    if (
+        channel.attrs.get("tvg-id", "").casefold() == "rtlzwei.de@sd"
+        and channel.name.casefold() == "rtl zwei"
+        and channel.url == "https://dash4.antik.sk/live/test_rtl_zwei_tizen/playlist.m3u8"
+    ):
+        return (100, 0, 1, -channel.source_index)
+
     q = quality(channel)
     q_score = {"1080p": 50, "720p": 40, "2160p": 30, "HD-unspecified": 25,
                "SD": 20, "SD/unknown": 10}[q]
