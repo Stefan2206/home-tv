@@ -1,7 +1,7 @@
 {
   "status": "ok",
-  "started_at": "2026-12-04T12:36:19Z",
-  "finished_at": "2026-12-04T12:36:20Z",
+  "started_at": "2026-12-04T13:00:30Z",
+  "finished_at": "2026-12-04T13:00:30Z",
   "sources": [
     {
       "url": "https://iptv-org.github.io/iptv/countries/de.m3u",
@@ -21,7 +21,7 @@
   ],
   "source_entries": 12721,
   "catalog_channels": 11298,
-  "output_entries": 11312,
+  "output_entries": 11321,
   "duplicate_candidates_removed": 1423,
   "resolution_counts": {
     "SD": 1515,
@@ -32,23 +32,35 @@
     "2160p": 11
   },
   "favorites_found": [
-    "RTL",
-    "RTL Zwei Schweiz (540p)",
-    "RTLup",
-    "VOX",
     "ARD",
     "ZDF",
-    "ProSieben",
+    "3sat",
+    "RTL",
+    "RTL Zwei Schweiz (540p)",
+    "VOX",
     "n-tv",
     "WELT",
-    "TLC",
+    "ARTE",
+    "DMAX",
     "HSE",
+    "HSE Extra",
+    "HSE Trend",
+    "Kabel Eins",
+    "ProSieben",
+    "QVC",
+    "QVC Style",
+    "QVC Zwei",
+    "Tele 5",
+    "VOXup",
+    "TeleZüri",
     "HGTV",
-    "sixx",
-    "ARTE"
+    "sixx"
   ],
   "favorites_missing": [
-    "SAT.1"
+    "SAT.1",
+    "Swiss 1",
+    "13th Street",
+    "Animal Planet"
   ],
   "last_good_output_retained": false,
   "note": "Availability and licensing are not independently verified by this workflow. See README."
