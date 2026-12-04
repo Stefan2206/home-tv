@@ -1,7 +1,7 @@
 {
   "status": "ok",
-  "started_at": "2026-12-04T12:29:47Z",
-  "finished_at": "2026-12-04T12:29:47Z",
+  "started_at": "2026-12-04T12:36:19Z",
+  "finished_at": "2026-12-04T12:36:20Z",
   "sources": [
     {
       "url": "https://iptv-org.github.io/iptv/countries/de.m3u",
@@ -33,7 +33,7 @@
   },
   "favorites_found": [
     "RTL",
-    "RTL2",
+    "RTL Zwei Schweiz (540p)",
     "RTLup",
     "VOX",
     "ARD",
