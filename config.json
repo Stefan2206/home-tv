@@ -1,0 +1,27 @@
+{
+  "sources": [
+    "https://iptv-org.github.io/iptv/countries/de.m3u",
+    "https://iptv-org.github.io/iptv/languages/deu.m3u",
+    "https://iptv-org.github.io/iptv/index.category.m3u"
+  ],
+  "favorites": [
+    {"name": "RTL", "tvg_ids": ["RTL.de"], "aliases": ["RTL", "RTL Germany"]},
+    {"name": "RTL2", "tvg_ids": ["RTLZwei.de"], "aliases": ["RTL2", "RTL Zwei"]},
+    {"name": "RTLup", "tvg_ids": ["RTLup.de"], "aliases": ["RTLup"]},
+    {"name": "SAT.1", "tvg_ids": ["SAT1.de"], "aliases": ["SAT.1", "Sat 1"]},
+    {"name": "VOX", "tvg_ids": ["VOX.de"], "aliases": ["VOX"]},
+    {"name": "ARD", "tvg_ids": ["DasErste.de"], "aliases": ["ARD", "Das Erste"]},
+    {"name": "ZDF", "tvg_ids": ["ZDF.de"], "aliases": ["ZDF"]},
+    {"name": "ProSieben", "tvg_ids": ["ProSieben.de"], "aliases": ["ProSieben"]},
+    {"name": "n-tv", "tvg_ids": ["ntv.de"], "aliases": ["n-tv", "ntv"]},
+    {"name": "WELT", "tvg_ids": ["WELT.de"], "aliases": ["WELT"]},
+    {"name": "TLC", "tvg_ids": ["TLC.de"], "aliases": ["TLC", "TLC Germany"]},
+    {"name": "HSE", "tvg_ids": ["HSE.de"], "aliases": ["HSE"]},
+    {"name": "HGTV", "tvg_ids": ["HGTV.de"], "aliases": ["HGTV", "HGTV Germany"]},
+    {"name": "sixx", "tvg_ids": ["sixx.de"], "aliases": ["sixx"]},
+    {"name": "ARTE", "tvg_ids": ["arte.de"], "aliases": ["ARTE", "ARTE Germany"]}
+  ],
+  "minimum_channels": 100,
+  "request_timeout_seconds": 45,
+  "user_agent": "home-tv-playlist-builder/1.0"
+}

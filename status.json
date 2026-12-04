@@ -1,0 +1,55 @@
+{
+  "status": "ok",
+  "started_at": "2026-12-04T11:26:46Z",
+  "finished_at": "2026-12-04T11:26:46Z",
+  "sources": [
+    {
+      "url": "https://iptv-org.github.io/iptv/countries/de.m3u",
+      "entries": 286,
+      "status": "ok"
+    },
+    {
+      "url": "https://iptv-org.github.io/iptv/languages/deu.m3u",
+      "entries": 326,
+      "status": "ok"
+    },
+    {
+      "url": "https://iptv-org.github.io/iptv/index.category.m3u",
+      "entries": 12109,
+      "status": "ok"
+    }
+  ],
+  "source_entries": 12721,
+  "catalog_channels": 11298,
+  "output_entries": 11312,
+  "duplicate_candidates_removed": 1423,
+  "resolution_counts": {
+    "SD": 1516,
+    "SD/unknown": 2423,
+    "1080p": 3941,
+    "720p": 3282,
+    "HD-unspecified": 125,
+    "2160p": 11
+  },
+  "favorites_found": [
+    "RTL",
+    "RTL2",
+    "RTLup",
+    "VOX",
+    "ARD",
+    "ZDF",
+    "ProSieben",
+    "n-tv",
+    "WELT",
+    "TLC",
+    "HSE",
+    "HGTV",
+    "sixx",
+    "ARTE"
+  ],
+  "favorites_missing": [
+    "SAT.1"
+  ],
+  "last_good_output_retained": false,
+  "note": "Availability and licensing are not independently verified by this workflow. See README."
+}
