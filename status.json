@@ -1,7 +1,7 @@
 {
   "status": "ok",
-  "started_at": "2026-12-04T12:02:46Z",
-  "finished_at": "2026-12-04T12:02:46Z",
+  "started_at": "2026-12-04T12:29:47Z",
+  "finished_at": "2026-12-04T12:29:47Z",
   "sources": [
     {
       "url": "https://iptv-org.github.io/iptv/countries/de.m3u",
@@ -24,8 +24,8 @@
   "output_entries": 11312,
   "duplicate_candidates_removed": 1423,
   "resolution_counts": {
-    "SD": 1516,
-    "SD/unknown": 2423,
+    "SD": 1515,
+    "SD/unknown": 2424,
     "1080p": 3941,
     "720p": 3282,
     "HD-unspecified": 125,
