@@ -1,7 +1,7 @@
 {
   "status": "ok",
-  "started_at": "2026-12-09T16:59:35Z",
-  "finished_at": "2026-12-09T16:59:35Z",
+  "started_at": "2026-12-10T18:33:35Z",
+  "finished_at": "2026-12-10T18:33:36Z",
   "sources": [
     {
       "url": "https://iptv-org.github.io/iptv/countries/de.m3u",
@@ -15,21 +15,21 @@
     },
     {
       "url": "https://iptv-org.github.io/iptv/index.category.m3u",
-      "entries": 12119,
+      "entries": 12053,
       "status": "ok"
     }
   ],
-  "source_entries": 12729,
-  "catalog_channels": 11306,
-  "output_entries": 11329,
-  "duplicate_candidates_removed": 1423,
+  "source_entries": 12663,
+  "catalog_channels": 11246,
+  "output_entries": 11269,
+  "duplicate_candidates_removed": 1417,
   "resolution_counts": {
-    "SD": 1475,
-    "SD/unknown": 2496,
-    "1080p": 3885,
-    "720p": 3276,
-    "HD-unspecified": 164,
-    "2160p": 10
+    "SD": 1485,
+    "SD/unknown": 2481,
+    "1080p": 3833,
+    "720p": 3277,
+    "HD-unspecified": 161,
+    "2160p": 9
   },
   "favorites_found": [
     "ARD",
