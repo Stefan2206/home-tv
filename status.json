@@ -1,7 +1,7 @@
 {
   "status": "ok",
-  "started_at": "2026-12-11T19:50:20Z",
-  "finished_at": "2026-12-11T19:50:21Z",
+  "started_at": "2026-12-12T18:32:44Z",
+  "finished_at": "2026-12-12T18:32:45Z",
   "sources": [
     {
       "url": "https://iptv-org.github.io/iptv/countries/de.m3u",
@@ -15,19 +15,19 @@
     },
     {
       "url": "https://iptv-org.github.io/iptv/index.category.m3u",
-      "entries": 12080,
+      "entries": 12038,
       "status": "ok"
     }
   ],
-  "source_entries": 12690,
-  "catalog_channels": 11274,
-  "output_entries": 11297,
-  "duplicate_candidates_removed": 1416,
+  "source_entries": 12648,
+  "catalog_channels": 11222,
+  "output_entries": 11245,
+  "duplicate_candidates_removed": 1426,
   "resolution_counts": {
-    "SD": 1484,
-    "SD/unknown": 2486,
-    "1080p": 3861,
-    "720p": 3273,
+    "SD": 1477,
+    "SD/unknown": 2470,
+    "1080p": 3841,
+    "720p": 3264,
     "HD-unspecified": 161,
     "2160p": 9
   },
