@@ -8,11 +8,26 @@
     "https://iptv-org.github.io/iptv/countries/us.m3u",
     "https://iptv-org.github.io/iptv/index.m3u"
   ],
+  "fallback_sources": [
+    {
+      "name": "Free-TV IPTV",
+      "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",
+      "language_overrides": {
+        "BBCNews.uk": "eng",
+        "FashionTVEurope.fr": "eng"
+      }
+    },
+    {
+      "name": "Legal Free IPTV",
+      "url": "https://biskyt.github.io/legalFreeIPTVplaylist/live.m3u",
+      "language_overrides": {}
+    }
+  ],
   "favorites": [
     {"name": "ARD", "tvg_ids": ["DasErste.de"], "aliases": ["Das Erste"]},
     {"name": "ZDF", "tvg_ids": ["ZDF.de"], "aliases": []},
     {"name": "3sat", "tvg_ids": ["3sat.de"], "aliases": []},
-    {"name": "SAT.1", "tvg_ids": ["SAT1.de"], "aliases": []},
+    {"name": "SAT.1", "tvg_ids": ["SAT1.de"], "aliases": ["SAT.1", "Sat 1"]},
     {"name": "RTL", "tvg_ids": ["RTL.de"], "aliases": ["RTL", "RTL Germany"]},
     {"name": "RTL Zwei Schweiz (540p)", "tvg_ids": ["RTLZwei.de@Schweiz"], "aliases": []},
     {"name": "VOX", "tvg_ids": ["VOX.de"], "aliases": ["VOX"]},
@@ -38,7 +53,7 @@
     {
       "name": "HGTV English",
       "tvg_ids": ["HGTV.uk", "HGTV.us", "HGTV.ca"],
-      "aliases": ["HGTV UK", "HGTV US", "HGTV USA", "HGTV Canada"],
+      "aliases": ["HGTV UK", "HGTV US", "HGTV USA", "HGTV Canada", "Home and Garden TV"],
       "language": "eng",
       "strict_language": true
     },
@@ -51,8 +66,8 @@
     },
     {
       "name": "Fashion TV",
-      "tvg_ids": ["FashionTV.fr"],
-      "aliases": ["Fashion TV International", "FashionTV International", "Fashion TV English"],
+      "tvg_ids": ["FashionTV.fr", "FashionTVEurope.fr"],
+      "aliases": ["Fashion TV", "Fashion TV International", "FashionTV International", "Fashion TV English", "FashionTV Europe"],
       "language": "eng",
       "strict_language": true
     },
@@ -73,7 +88,7 @@
   ],
   "minimum_channels": 1000,
   "request_timeout_seconds": 45,
-  "user_agent": "home-tv-playlist-builder/2.0",
+  "user_agent": "home-tv-playlist-builder/2.1",
   "stream_validation": {
     "enabled": true,
     "scope": "favorites",
@@ -100,3 +115,4 @@
     ]
   }
 }
+
