@@ -1,3 +1,4 @@
+
 {
   "sources": [
     "https://iptv-org.github.io/iptv/countries/de.m3u",
@@ -15,6 +16,13 @@
         "BBCNews.uk": "eng",
         "FashionTVEurope.fr": "eng",
         "Really.uk": "eng"
+      }
+    },
+    {
+      "name": "New Zealand Free TV",
+      "url": "https://i.mjh.nz/nz/raw-tv.m3u8",
+      "language_overrides": {
+        "mjh-sky-hgtv": "eng"
       }
     }
   ],
@@ -151,8 +159,16 @@
     },
     {
       "name": "HGTV English",
-      "tvg_ids": ["HGTV.us", "HGTV.ca"],
+      "tvg_ids": [
+        "HGTV.nz",
+        "mjh-sky-hgtv",
+        "HGTV.us",
+        "HGTV.ca"
+      ],
       "aliases": [
+        "HGTV",
+        "HGTV NZ",
+        "HGTV New Zealand",
         "HGTV US",
         "HGTV USA",
         "HGTV Canada",
@@ -163,7 +179,11 @@
     },
     {
       "name": "TLC English",
-      "tvg_ids": ["TLC.uk", "TLC.us", "TLC.ca"],
+      "tvg_ids": [
+        "TLC.uk",
+        "TLC.us",
+        "TLC.ca"
+      ],
       "aliases": [
         "TLC UK",
         "TLC US",
@@ -175,7 +195,10 @@
     },
     {
       "name": "Fashion TV",
-      "tvg_ids": ["FashionTV.fr", "FashionTVEurope.fr"],
+      "tvg_ids": [
+        "FashionTV.fr",
+        "FashionTVEurope.fr"
+      ],
       "aliases": [
         "Fashion TV",
         "Fashion TV International",
@@ -188,7 +211,10 @@
     },
     {
       "name": "BBC News",
-      "tvg_ids": ["BBCNews.uk", "BBCWorldNews.uk"],
+      "tvg_ids": [
+        "BBCNews.uk",
+        "BBCWorldNews.uk"
+      ],
       "aliases": [
         "BBC News",
         "BBC World News",
@@ -199,7 +225,10 @@
     },
     {
       "name": "CNN",
-      "tvg_ids": ["CNNInternational.us", "CNN.us"],
+      "tvg_ids": [
+        "CNNInternational.us",
+        "CNN.us"
+      ],
       "aliases": [
         "CNN International",
         "CNN US",
@@ -214,11 +243,24 @@
       "aliases": ["Really", "Really UK"],
       "language": "eng",
       "strict_language": true
+    },
+    {
+      "name": "Homeful TV",
+      "tvg_ids": [
+        "Homeful.ca",
+        "Homeful.ca@US"
+      ],
+      "aliases": [
+        "Homeful",
+        "Homeful TV"
+      ],
+      "language": "eng",
+      "strict_language": true
     }
   ],
   "minimum_channels": 1000,
   "request_timeout_seconds": 45,
-  "user_agent": "home-tv-playlist-builder/2.2",
+  "user_agent": "home-tv-playlist-builder/2.3",
   "stream_validation": {
     "enabled": true,
     "scope": "favorites",
