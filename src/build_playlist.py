@@ -737,6 +737,209 @@ def atomic_text(path: Path, content: str) -> None:
             os.unlink(temp_name)
 
 
+def fallback_language_matches(channel: Channel, source: dict, language: str) -> bool:
+    if not language:
+        return True
+
+    declared = channel.attrs.get("tvg-language", "").strip()
+
+    if declared:
+        languages = {
+            item.strip().casefold()
+            for item in re.split(r"[,;|/]", declared)
+        }
+        accepted = {"eng", "en", "english"} if language == "eng" else {language}
+        return bool(languages & accepted)
+
+    overrides = {
+        base_tvg_id(tvg_id).casefold(): value.casefold()
+        for tvg_id, value in source.get("language_overrides", {}).items()
+    }
+
+    tvg_id = base_tvg_id(channel.attrs.get("tvg-id", "")).casefold()
+
+    return overrides.get(tvg_id) == language
+
+
+def apply_fallback_sources(
+    results, config, sources, source_reports, prior, validate, source_files, workers
+):
+    fallback_sources = config.get("fallback_sources", [])
+
+    if not fallback_sources or source_files:
+        return results
+
+    unresolved = [
+        i for i, (channel, detail) in enumerate(results)
+        if detail["status"] not in {"working", "not_checked"}
+    ]
+
+    if not unresolved:
+        return results
+
+    optional_channels = []
+    source_by_index = {}
+
+    for source in fallback_sources:
+        url = source["url"]
+        index = len(sources) + len(source_by_index)
+        source_by_index[index] = source
+
+        try:
+            text = fetch(
+                url,
+                config["request_timeout_seconds"],
+                config["user_agent"]
+            )
+
+            channels, _ = parse_m3u(text, index)
+
+            if not channels:
+                raise ValueError(
+                    "Fallback source contained no HTTP(S) entries"
+                )
+
+            optional_channels.extend(channels)
+
+            source_reports.append({
+                "url": url,
+                "role": "fallback",
+                "entries": len(channels),
+                "status": "ok"
+            })
+
+        except Exception as exc:
+            source_reports.append({
+                "url": url,
+                "role": "fallback",
+                "status": "failed",
+                "error": str(exc)
+            })
+
+    options = dict(config.get("stream_validation", {}))
+
+    options["max_candidates_per_channel"] = min(
+        10,
+        max(1, int(options.get("max_candidates_per_channel", 20)))
+    )
+
+    options["retry_attempts"] = 1
+
+    def try_fallback(i):
+        favorite = config["favorites"][i]
+        original, detail = results[i]
+        language = strict_language(favorite)
+
+        eligible = [
+            channel for channel in optional_channels
+            if fallback_language_matches(
+                channel,
+                source_by_index[channel.source_index],
+                language
+            )
+        ]
+
+        matching_favorite = dict(favorite)
+        matching_favorite["strict_language"] = False
+        matching_favorite["aliases"] = list(
+            favorite.get("aliases", [])
+        ) + [
+            favorite["name"],
+            re.sub(
+                r" English$",
+                "",
+                favorite["name"],
+                flags=re.I
+            )
+        ]
+
+        candidates = candidates_for(
+            matching_favorite,
+            eligible,
+            [],
+            options
+        )
+
+        tested_urls = {
+            item["url"]
+            for item in detail.get("attempts", [])
+        }
+
+        candidates = [
+            c for c in candidates
+            if c.url not in tested_urls
+        ]
+
+        if not candidates:
+            detail["fallback_candidate_count"] = 0
+            detail["fallback_status"] = "not_found"
+            return i, (original, detail)
+
+        selected, fallback_detail = pick_favorite(
+            favorite,
+            candidates,
+            options,
+            prior.get(favorite["name"], {}),
+            validate
+        )
+
+        use_fallback = (
+            selected is not None
+            and (
+                fallback_detail["status"] == "working"
+                or original is None
+                or (
+                    fallback_detail["status"] == "last_known_good_unverified"
+                    and detail["status"] != "last_known_good_unverified"
+                )
+            )
+        )
+
+        merged = dict(
+            fallback_detail if use_fallback else detail
+        )
+
+        merged["primary_status"] = detail["status"]
+        merged["fallback_status"] = fallback_detail["status"]
+        merged["fallback_candidate_count"] = len(candidates)
+
+        merged["candidate_count"] = (
+            detail["candidate_count"] + len(candidates)
+        )
+
+        merged["attempts"] = detail["attempts"] + [
+            {**attempt, "source": "fallback"}
+            for attempt in fallback_detail["attempts"]
+        ]
+
+        merged["selected_source"] = (
+            "fallback" if use_fallback else "primary"
+        )
+
+        if use_fallback:
+            merged["selected_source_url"] = (
+                source_by_index[selected.source_index]["url"]
+            )
+
+        return i, (
+            selected if use_fallback else original,
+            merged
+        )
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        replacements = list(
+            pool.map(try_fallback, unresolved)
+        )
+
+    updated = list(results)
+
+    for i, result in replacements:
+        updated[i] = result
+
+    return updated
+
+
+
 def build(
     config_path: Path,
     output_path: Path,
