@@ -1,8 +1,9 @@
+
 name: Update Home TV playlist
 
 on:
   schedule:
-    - cron: "17 3 * * *"
+    - cron: "17 3,9,15,21 * * *"
   workflow_dispatch:
 
 permissions: {}
@@ -14,20 +15,33 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 120
     permissions:
       contents: write
+
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - name: Install FFmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+          ffmpeg -version
+
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
-      - name: Build playlist
+
+      - name: Build playlist and validate favorites
         id: build
         continue-on-error: true
         run: python src/build_playlist.py
+
       - name: Commit playlist or failure status
         if: steps.build.outcome == 'success' || steps.build.outcome == 'failure'
         run: |
@@ -38,16 +52,22 @@ jobs:
             git commit -m "chore: update Home TV playlist"
             git push
           fi
+
       - name: Prepare public files
         if: steps.build.outcome == 'success'
         run: |
           mkdir -p "$RUNNER_TEMP/home-tv-site"
           cp home-tv.m3u status.json "$RUNNER_TEMP/home-tv-site/"
+          if [ -f index.html ]; then
+            cp index.html "$RUNNER_TEMP/home-tv-site/"
+          fi
+
       - name: Upload Pages artifact
         if: steps.build.outcome == 'success'
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: ${{ runner.temp }}/home-tv-site
+
       - name: Mark failed source update
         if: steps.build.outcome == 'failure'
         run: exit 1
