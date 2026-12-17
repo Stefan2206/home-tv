@@ -1,10 +1,10 @@
-
 #!/usr/bin/env python3
 """Build a full IPTV catalog and validate favorite streams with FFmpeg."""
 
 from __future__ import annotations
-
 import argparse
+import hashlib
+import html
 import json
 import os
 import re
@@ -24,12 +24,31 @@ from typing import Iterable
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
+VERSION = '2.4'
+
+_EPG_ROOT = 'https://epgshare01.online/epgshare01/'
+
+DEFAULT_EPG_SOURCES = [
+    {
+        'name': name,
+        'ids_url': f'{_EPG_ROOT}epg_ripper_{region}1.txt',
+        'url': f'{_EPG_ROOT}epg_ripper_{region}1.xml.gz'
+    }
+    for name, region in [
+        ('Germany', 'DE'),
+        ('Switzerland', 'CH'),
+        ('United Kingdom', 'UK'),
+        ('New Zealand', 'NZ')
+    ]
+]
 
 ATTR_RE = re.compile(r'([\w-]+)="([^"]*)"')
+
 QUALITY_RE = re.compile(
     r'\b(2160|1080|720|576|540|480|360|270|240)p\b',
     re.I
 )
+
 DECORATION_RE = re.compile(
     r'\s*(?:\([^)]*(?:p|HD|Germany|Deutschland)[^)]*\)|\[[^]]*\])',
     re.I
@@ -118,9 +137,11 @@ def quality(channel: Channel) -> str:
 
 def preference(channel: Channel) -> tuple[int, int, int, int]:
     if (
-        channel.attrs.get('tvg-id', '').casefold() == 'rtlzwei.de@sd'
+        channel.attrs.get('tvg-id', '').casefold()
+        == 'rtlzwei.de@sd'
         and channel.name.casefold() == 'rtl zwei'
-        and channel.url == 'https://dash4.antik.sk/live/test_rtl_zwei_tizen/playlist.m3u8'
+        and channel.url
+        == 'https://dash4.antik.sk/live/test_rtl_zwei_tizen/playlist.m3u8'
     ):
         return (100, 0, 1, -channel.source_index)
 
@@ -143,7 +164,10 @@ def preference(channel: Channel) -> tuple[int, int, int, int]:
         else 0
     )
 
-    secure_score = 1 if channel.url.startswith('https://') else 0
+    secure_score = (
+        1 if channel.url.startswith('https://')
+        else 0
+    )
 
     return (
         q_score,
@@ -160,8 +184,11 @@ def parse_m3u(
 
     lines = [
         line.strip()
-        for line in text.replace('\r\n', '\n').split('\n')
+        for line in text.lstrip('\ufeff').splitlines()
     ]
+
+    while lines and not lines[0]:
+        lines.pop(0)
 
     epg_urls: list[str] = []
 
@@ -175,22 +202,18 @@ def parse_m3u(
                 )
 
     channels: list[Channel] = []
-
     pending: tuple[str, dict[str, str]] | None = None
-
     directives: list[str] = []
 
     for line in lines[1:]:
 
         if line.startswith('#EXTINF:'):
-
             quoted = False
             split_at = None
 
             for pos, char in enumerate(line):
                 if char == '"':
                     quoted = not quoted
-
                 elif char == ',' and not quoted:
                     split_at = pos
                     break
@@ -220,7 +243,6 @@ def parse_m3u(
             directives.append(line)
 
         elif pending and line:
-
             name, attrs = pending
 
             if line.startswith(('http://', 'https://')):
@@ -246,11 +268,9 @@ def deduplicate(
 
     chosen: dict[str, Channel] = {}
     seen_urls: set[str] = set()
-
     removed = 0
 
     for channel in channels:
-
         key = channel_key(channel)
 
         if channel.url in seen_urls:
@@ -260,16 +280,13 @@ def deduplicate(
         current = chosen.get(key)
 
         if current is None:
-
             chosen[key] = channel
             seen_urls.add(channel.url)
 
         elif preference(channel) > preference(current):
-
             seen_urls.discard(current.url)
             chosen[key] = channel
             seen_urls.add(channel.url)
-
             removed += 1
 
         else:
@@ -293,18 +310,24 @@ def fetch(
         request,
         timeout=timeout
     ) as response:
-
         return response.read().decode('utf-8-sig')
 
 
 def extinf(
     channel: Channel,
     group: str,
-    display_name: str | None = None
+    display_name: str | None = None,
+    epg_id: str | None = None
 ) -> str:
 
     attrs = dict(channel.attrs)
     attrs['group-title'] = group
+
+    if display_name:
+        attrs['tvg-name'] = display_name
+
+    if epg_id:
+        attrs['tvg-id'] = epg_id
 
     attr_text = ' '.join(
         f'{key}="{value}"'
@@ -325,9 +348,7 @@ def favorite_ids(favorite: dict) -> list[str]:
 
 
 def strict_language(favorite: dict) -> str:
-
     if favorite.get('strict_language'):
-
         language = favorite.get('language', '').casefold()
 
         if not language:
@@ -341,7 +362,6 @@ def strict_language(favorite: dict) -> str:
 
 
 def stream_key(channel: Channel) -> tuple:
-
     return (
         channel.url,
         channel.attrs.get('tvg-id', '').casefold(),
@@ -379,7 +399,6 @@ def candidates_for(
     )
 
     if language:
-
         aliases.add(normalize(favorite['name']))
 
         aliases.add(
@@ -410,21 +429,34 @@ def candidates_for(
     else:
         eligible = None
 
-    priority = options.get(
-        'quality_priority',
-        [
-            '1080p',
-            '720p',
-            '2160p',
-            '540p',
-            '480p',
-            '360p',
-            'unknown'
-        ]
+    priority = list(
+        options.get(
+            'quality_priority',
+            [
+                '1080p',
+                '720p',
+                '2160p',
+                '540p',
+                '480p',
+                '360p',
+                'unknown'
+            ]
+        )
     )
 
-    def rank(channel: Channel) -> tuple:
+    for marker, before in [
+        ('HD-unspecified', '540p'),
+        ('576p', '540p')
+    ]:
+        if marker not in priority:
+            index = (
+                priority.index(before)
+                if before in priority
+                else len(priority)
+            )
+            priority.insert(index, marker)
 
+    def rank(channel: Channel) -> tuple:
         tvg_id = base_tvg_id(
             channel.attrs.get('tvg-id', '')
         ).casefold()
@@ -440,6 +472,8 @@ def candidates_for(
         q = (
             match.group(0).lower()
             if match
+            else 'HD-unspecified'
+            if quality(channel) == 'HD-unspecified'
             else 'unknown'
         )
 
@@ -459,13 +493,10 @@ def candidates_for(
     matches: dict[tuple, Channel] = {}
 
     for channel in channels:
-
         tvg_id = base_tvg_id(
             channel.attrs.get('tvg-id', '')
         ).casefold()
 
-        # German and Swiss favorites must match their
-        # configured channel identity.
         if regional_id_only and tvg_id not in ids:
             continue
 
@@ -475,10 +506,7 @@ def candidates_for(
         ):
             continue
 
-        # English favorites must belong to the
-        # requested language source.
         if eligible is not None:
-
             if (
                 channel.url,
                 channel_key(channel)
@@ -509,14 +537,12 @@ def candidates_for(
 
 
 def http_input_options(channel: Channel) -> list[str]:
-
     attrs = {
         key.casefold(): value
         for key, value in channel.attrs.items()
     }
 
     for directive in channel.directives:
-
         key, sep, value = directive.partition('=')
 
         if sep and key.casefold() in {
@@ -531,7 +557,10 @@ def http_input_options(channel: Channel) -> list[str]:
     result = []
 
     for flag, keys in [
-        ('-user_agent', ('http-user-agent', 'user-agent')),
+        (
+            '-user_agent',
+            ('http-user-agent', 'user-agent')
+        ),
         (
             '-referer',
             (
@@ -542,7 +571,6 @@ def http_input_options(channel: Channel) -> list[str]:
             )
         )
     ]:
-
         value = next(
             (
                 attrs[key]
@@ -553,11 +581,25 @@ def http_input_options(channel: Channel) -> list[str]:
         )
 
         if value and not any(
-            char in value for char in '\r\n'
+            char in value
+            for char in '\r\n'
         ):
             result.extend([flag, value])
 
     return result
+
+
+def probe_signature(channel: Channel) -> str:
+    payload = json.dumps(
+        [
+            channel.url,
+            http_input_options(channel)
+        ]
+    )
+
+    return hashlib.sha256(
+        payload.encode('utf-8')
+    ).hexdigest()
 
 
 def probe_stream(
@@ -577,28 +619,50 @@ def probe_stream(
         int(options.get('timeout_seconds', 20))
     )
 
+    reject_black = bool(
+        options.get('reject_black_video', True)
+    )
+
+    black_threshold = duration * 0.8
+
+    filters = (
+        [
+            '-vf',
+            f'blackdetect=d={black_threshold:g}:pix_th=0.10:pic_th=0.98'
+        ]
+        if reject_black
+        else []
+    )
+
     command = [
         'ffmpeg',
         '-hide_banner',
-        '-loglevel', 'error',
+        '-loglevel',
+        'info' if reject_black else 'error',
         '-nostdin',
         '-protocol_whitelist',
         'http,https,tcp,tls,crypto',
         '-rw_timeout',
         str(timeout * 1000000),
         *http_input_options(channel),
-        '-i', channel.url,
-        '-map', '0:v:0',
-        '-map', '0:a:0?',
-        '-t', str(duration),
-        '-progress', 'pipe:1',
+        '-i',
+        channel.url,
+        '-map',
+        '0:v:0',
+        '-map',
+        '0:a:0?',
+        *filters,
+        '-t',
+        str(duration),
+        '-progress',
+        'pipe:1',
         '-nostats',
-        '-f', 'null',
+        '-f',
+        'null',
         '-'
     ]
 
     try:
-
         result = subprocess.run(
             command,
             capture_output=True,
@@ -609,25 +673,21 @@ def probe_stream(
         )
 
     except subprocess.TimeoutExpired:
-
         return False, 'timeout'
 
     frames = 0
     elapsed_us = 0
 
     for line in result.stdout.splitlines():
-
         key, _, value = line.partition('=')
 
         if key == 'frame' and value.strip().isdigit():
-
             frames = max(
                 frames,
                 int(value)
             )
 
         if key == 'out_time_us':
-
             try:
                 elapsed_us = max(
                     elapsed_us,
@@ -642,6 +702,21 @@ def probe_stream(
         and frames >= 2
         and elapsed_us >= duration * 800000
     ):
+        if reject_black:
+            black_durations = [
+                float(value)
+                for value in re.findall(
+                    r'black_duration:([0-9]+(?:\.[0-9]+)?)',
+                    result.stderr
+                )
+            ]
+
+            if any(
+                value >= black_threshold
+                for value in black_durations
+            ):
+                return False, 'mostly_black_video'
+
         return True, 'video_decoded'
 
     if result.returncode:
@@ -651,23 +726,23 @@ def probe_stream(
 
 
 def previous_details(status_path: Path) -> dict:
-
     try:
-
         previous = json.loads(
             status_path.read_text(encoding='utf-8')
         )
 
         return {
             row['name']: row
-            for row in previous.get('favorite_details', [])
+            for row in previous.get(
+                'favorite_details',
+                []
+            )
         }
 
     except (
         OSError,
         ValueError,
         TypeError,
-        
         KeyError,
         AttributeError
     ):
@@ -687,8 +762,6 @@ def pick_favorite(
 
     last_good = prior.get('last_working') or {}
 
-    # Remove a previously saved result if it belongs
-    # to a different regional channel.
     if (
         options.get(
             'require_configured_ids_for_regional_favorites',
@@ -697,7 +770,6 @@ def pick_favorite(
         and not favorite.get('language')
         and favorite_ids(favorite)
     ):
-
         allowed_keys = {
             f'id:{value}'
             for value in favorite_ids(favorite)
@@ -730,7 +802,6 @@ def pick_favorite(
         'prefer_previous_working_stream',
         True
     ):
-
         candidates = [
             previous,
             *[
@@ -744,17 +815,21 @@ def pick_favorite(
         selected: Channel | None,
         status: str
     ):
-
         report.update({
             'status': status,
+
             'selected_channel': (
                 selected.name
-                if selected else None
+                if selected
+                else None
             ),
+
             'selected_tvg_id': (
                 selected.attrs.get('tvg-id')
-                if selected else None
+                if selected
+                else None
             ),
+
             'selected_quality': (
                 QUALITY_RE.search(selected.name).group(0).lower()
                 if selected and QUALITY_RE.search(selected.name)
@@ -762,10 +837,13 @@ def pick_favorite(
                 if selected
                 else None
             ),
+
             'selected_url': (
                 selected.url
-                if selected else None
+                if selected
+                else None
             ),
+
             'retained_last_working': (
                 status == 'last_known_good_unverified'
             )
@@ -777,7 +855,10 @@ def pick_favorite(
         return finish(None, 'not_found')
 
     if not validate:
-        return finish(candidates[0], 'not_checked')
+        return finish(
+            candidates[0],
+            'not_checked'
+        )
 
     limited = candidates[
         :max(
@@ -799,7 +880,6 @@ def pick_favorite(
     for attempt in range(1, retries + 1):
 
         if attempt > 1:
-
             time.sleep(
                 max(
                     0,
@@ -813,7 +893,6 @@ def pick_favorite(
             )
 
         for channel in limited:
-
             ok, reason = probe_stream(
                 channel,
                 options
@@ -823,29 +902,34 @@ def pick_favorite(
                 'channel': channel.name,
                 'tvg_id': channel.attrs.get('tvg-id'),
                 'url': channel.url,
+                'probe_signature': probe_signature(channel),
                 'attempt': attempt,
                 'status': 'working' if ok else 'failed',
                 'reason': reason
             })
 
             if ok:
-
                 report['last_working'] = {
                     'url': channel.url,
                     'channel_key': channel_key(channel),
                     'checked_at': utc_now()
                 }
 
-                return finish(channel, 'working')
+                return finish(
+                    channel,
+                    'working'
+                )
 
     if options.get('remove_failed_channels', False):
-        return finish(None, 'unavailable')
+        return finish(
+            None,
+            'unavailable'
+        )
 
     if (
         previous is not None
         and options.get('retain_last_known_good', True)
     ):
-
         return finish(
             previous,
             'last_known_good_unverified'
@@ -860,28 +944,32 @@ def pick_favorite(
 def render_selected(
     catalog: list[Channel],
     epg_urls: list[str],
-    selections: list[tuple[str, Channel]]
+    selections: list[tuple[str, Channel]],
+    epg_ids: dict[str, str] | None = None
 ) -> str:
 
+    epg_ids = epg_ids or {}
     header = '#EXTM3U'
 
-    unique_epg = list(dict.fromkeys(epg_urls))
+    unique_epg = list(
+        dict.fromkeys(epg_urls)
+    )
 
     if unique_epg:
-
         header += (
             f' x-tvg-url="{",".join(unique_epg)}"'
+            f' url-tvg="{",".join(unique_epg)}"'
         )
 
     lines = [header]
 
     for display_name, channel in selections:
-
         lines.extend([
             extinf(
                 channel,
                 'Favorites',
-                display_name
+                display_name,
+                epg_ids.get(channel_key(channel))
             ),
             *channel.directives,
             channel.url
@@ -894,11 +982,13 @@ def render_selected(
             item.name.casefold()
         )
     ):
-
         lines.extend([
             extinf(
                 channel,
-                'All Channels A-Z'
+                'All Channels A-Z',
+                epg_id=epg_ids.get(
+                    channel_key(channel)
+                )
             ),
             *channel.directives,
             channel.url
@@ -919,7 +1009,6 @@ def render(
     missing = []
 
     for favorite in favorites:
-
         matches = candidates_for(
             favorite,
             catalog,
@@ -928,7 +1017,6 @@ def render(
         )
 
         if matches:
-
             selected.append(
                 (
                     favorite['name'],
@@ -937,7 +1025,6 @@ def render(
             )
 
         else:
-
             missing.append(
                 favorite['name']
             )
@@ -948,7 +1035,10 @@ def render(
             epg_urls,
             selected
         ),
-        [name for name, _ in selected],
+        [
+            name
+            for name, _ in selected
+        ],
         missing
     )
 
@@ -958,42 +1048,186 @@ def apply_favorite_selections(
     selections: list[tuple[str, Channel]]
 ) -> list[Channel]:
 
-    """Reuse selected favorite streams in the full A-Z catalog."""
+    """Update the selected streams without deleting any existing A-Z identity."""
 
     chosen = {
         channel_key(channel): channel
         for channel in catalog
     }
 
+    url_owner = {
+        channel.url: key
+        for key, channel in chosen.items()
+    }
+
     for _, channel in selections:
-
-        chosen[channel_key(channel)] = channel
-
-    seen = set()
-    result = []
-
-    preferred = [
-        channel
-        for _, channel in selections
-    ]
-
-    for channel in [
-        *preferred,
-        *chosen.values()
-    ]:
-
         key = channel_key(channel)
+        owner = url_owner.get(channel.url)
 
-        if (
-            key not in seen
-            and ('url', channel.url) not in seen
-        ):
+        if owner is not None and owner != key:
+            continue
 
-            result.append(channel)
-            seen.add(key)
-            seen.add(('url', channel.url))
+        previous = chosen.get(key)
 
-    return result
+        if previous is not None:
+            url_owner.pop(previous.url, None)
+
+        chosen[key] = channel
+        url_owner[channel.url] = key
+
+    return list(chosen.values())
+
+
+def epg_key(value: str) -> str:
+    return re.sub(
+        r'[\s._-]+',
+        '',
+        unicodedata.normalize(
+            'NFKC',
+            value
+        ).casefold()
+    )
+
+
+def load_epg_metadata(
+    config: dict,
+    channels: list[Channel],
+    source_files
+):
+    """Read the provider's companion channel-ID lists; no programme data is
+    copied or hosted. Match only same-country unambiguous channel identifiers.
+    EPG failures must never abort or shrink the playlist.
+    """
+
+    if source_files:
+        return [], {}, []
+
+    guides = config.get(
+        'epg_sources',
+        DEFAULT_EPG_SOURCES
+    )
+
+    urls = []
+    reports = []
+    raw_ids = {}
+    normalized = {}
+
+    for guide in guides:
+        report = {
+            'name': guide['name'],
+            'url': guide['url']
+        }
+
+        reports.append(report)
+
+        try:
+            listing = fetch(
+                guide['ids_url'],
+                config['request_timeout_seconds'],
+                config['user_agent']
+            )
+
+            ids = {
+                guide_id
+                for line in listing.splitlines()
+                if re.fullmatch(
+                    r'[^"<>\r\n]+\.[a-z]{2}',
+                    (
+                        guide_id :=
+                        html.unescape(line.strip())
+                    ),
+                    re.I
+                )
+            }
+
+            if not ids:
+                raise ValueError(
+                    'No channel identifiers in the guide list'
+                )
+
+            for guide_id in ids:
+                raw_ids.setdefault(
+                    guide_id.casefold(),
+                    set()
+                ).add(guide_id)
+
+                normalized.setdefault(
+                    epg_key(guide_id),
+                    set()
+                ).add(guide_id)
+
+            report.update(
+                status='ok',
+                available_ids=len(ids)
+            )
+
+            urls.append(
+                guide['url']
+            )
+
+        except Exception as exc:
+            report.update(
+                status='failed',
+                error=str(exc)
+            )
+
+    matched = {}
+
+    aliases = {
+        'mjh-sky-hgtv': 'HGTV.nz'
+    }
+
+    for channel in channels:
+        tvg_id = base_tvg_id(
+            channel.attrs.get('tvg-id', '')
+        )
+
+        if not tvg_id:
+            continue
+
+        lookup = aliases.get(
+            tvg_id.casefold(),
+            tvg_id
+        )
+
+        values = raw_ids.get(
+            lookup.casefold(),
+            set()
+        )
+
+        if not values and '@' not in lookup:
+            if re.search(
+                r'\.[a-z]{2}$',
+                lookup,
+                re.I
+            ):
+                values = normalized.get(
+                    epg_key(lookup),
+                    set()
+                )
+
+        if len(values) == 1:
+            matched[
+                channel_key(channel)
+            ] = next(iter(values))
+
+    guide_owners = {}
+
+    for key, guide_id in matched.items():
+        guide_owners.setdefault(
+            guide_id.casefold(),
+            set()
+        ).add(key)
+
+    for key, guide_id in list(matched.items()):
+        if len(
+            guide_owners[guide_id.casefold()]
+        ) > 1:
+
+            if key != f'id:{guide_id.casefold()}':
+                del matched[key]
+
+    return urls, matched, reports
 
 
 def atomic_text(
@@ -1012,20 +1246,20 @@ def atomic_text(
     )
 
     try:
-
         with os.fdopen(
             fd,
             'w',
             encoding='utf-8',
             newline='\n'
         ) as handle:
-
             handle.write(content)
 
-        os.replace(temp_name, path)
+        os.replace(
+            temp_name,
+            path
+        )
 
     finally:
-
         if os.path.exists(temp_name):
             os.unlink(temp_name)
 
@@ -1040,11 +1274,13 @@ def fallback_language_matches(
         return True
 
     declared = (
-        channel.attrs.get('tvg-language', '').strip()
+        channel.attrs.get(
+            'tvg-language',
+            ''
+        ).strip()
     )
 
     if declared:
-
         languages = {
             item.strip().casefold()
             for item in re.split(
@@ -1088,7 +1324,6 @@ def apply_fallback_sources(
     source_files,
     workers
 ):
-
     fallback_sources = config.get(
         'fallback_sources',
         []
@@ -1113,15 +1348,16 @@ def apply_fallback_sources(
     source_by_index = {}
 
     for source in fallback_sources:
-
         url = source['url']
 
-        index = len(sources) + len(source_by_index)
+        index = (
+            len(sources)
+            + len(source_by_index)
+        )
 
         source_by_index[index] = source
 
         try:
-
             text = fetch(
                 url,
                 config['request_timeout_seconds'],
@@ -1134,7 +1370,6 @@ def apply_fallback_sources(
             )
 
             if not channels:
-
                 raise ValueError(
                     'Fallback source contained no HTTP(S) entries'
                 )
@@ -1149,7 +1384,6 @@ def apply_fallback_sources(
             })
 
         except Exception as exc:
-
             source_reports.append({
                 'url': url,
                 'role': 'fallback',
@@ -1158,7 +1392,10 @@ def apply_fallback_sources(
             })
 
     options = dict(
-        config.get('stream_validation', {})
+        config.get(
+            'stream_validation',
+            {}
+        )
     )
 
     options['max_candidates_per_channel'] = min(
@@ -1177,11 +1414,8 @@ def apply_fallback_sources(
     options['retry_attempts'] = 1
 
     def try_fallback(i):
-
         favorite = config['favorites'][i]
-
         original, detail = results[i]
-
         language = strict_language(favorite)
 
         eligible = [
@@ -1191,6 +1425,16 @@ def apply_fallback_sources(
                 channel,
                 source_by_index[channel.source_index],
                 language
+            )
+            and not (
+                language == 'eng'
+                and base_tvg_id(
+                    channel.attrs.get('tvg-id', '')
+                )
+                .split('@', 1)[0]
+                .rsplit('.', 1)[-1]
+                .casefold()
+                in {'de', 'at', 'ch'}
             )
         ]
 
@@ -1218,21 +1462,23 @@ def apply_fallback_sources(
             options
         )
 
-        tested_urls = {
-            item['url']
-            for item in detail.get('attempts', [])
+        tested_signatures = {
+            item.get('probe_signature')
+            for item in detail.get(
+                'attempts',
+                []
+            )
         }
 
         candidates = [
             channel
             for channel in candidates
-            if channel.url not in tested_urls
+            if probe_signature(channel)
+            not in tested_signatures
         ]
 
         if not candidates:
-
             detail['fallback_candidate_count'] = 0
-
             detail['fallback_status'] = 'not_found'
 
             return i, (original, detail)
@@ -1241,7 +1487,10 @@ def apply_fallback_sources(
             favorite,
             candidates,
             options,
-            prior.get(favorite['name'], {}),
+            prior.get(
+                favorite['name'],
+                {}
+            ),
             validate
         )
 
@@ -1287,7 +1536,8 @@ def apply_fallback_sources(
                     **attempt,
                     'source': 'fallback'
                 }
-                for attempt in fallback_detail['attempts']
+                for attempt
+                in fallback_detail['attempts']
             ]
         )
 
@@ -1298,7 +1548,6 @@ def apply_fallback_sources(
         )
 
         if use_fallback:
-
             merged['selected_source_url'] = (
                 source_by_index[
                     selected.source_index
@@ -1316,7 +1565,6 @@ def apply_fallback_sources(
     with ThreadPoolExecutor(
         max_workers=workers
     ) as pool:
-
         replacements = list(
             pool.map(
                 try_fallback,
@@ -1349,7 +1597,6 @@ def build(
     prior = previous_details(status_path)
 
     try:
-
         config = json.loads(
             config_path.read_text(
                 encoding='utf-8'
@@ -1377,7 +1624,6 @@ def build(
                 'scope',
                 'favorites'
             ) != 'favorites':
-
                 raise ValueError(
                     'Only favorites validation is supported'
                 )
@@ -1389,7 +1635,6 @@ def build(
                 ).lower() != 'ffmpeg'
                 or not shutil.which('ffmpeg')
             ):
-
                 raise RuntimeError(
                     'FFmpeg is required for stream validation'
                 )
@@ -1398,7 +1643,6 @@ def build(
             source_files
             and len(source_files) != len(sources)
         ):
-
             raise ValueError(
                 'The number of --source-file values '
                 'must match config sources'
@@ -1407,15 +1651,12 @@ def build(
         for index, url in enumerate(sources):
 
             try:
-
                 if source_files:
-
                     text = source_files[index].read_text(
                         encoding='utf-8-sig'
                     )
 
                 else:
-
                     text = fetch(
                         url,
                         config['request_timeout_seconds'],
@@ -1428,13 +1669,11 @@ def build(
                 )
 
                 if not channels:
-
                     raise ValueError(
                         'Source contained no HTTP(S) entries'
                     )
 
             except Exception as exc:
-
                 source_reports.append({
                     'url': url,
                     'status': 'failed',
@@ -1444,7 +1683,6 @@ def build(
                 raise
 
             all_channels.extend(channels)
-
             epg_urls.extend(source_epg)
 
             source_reports.append({
@@ -1453,7 +1691,6 @@ def build(
                 'status': 'ok'
             })
 
-        # Full worldwide catalog, not only favorites.
         catalog, removed = deduplicate(
             all_channels
         )
@@ -1461,14 +1698,12 @@ def build(
         if len(catalog) < int(
             config['minimum_channels']
         ):
-
             raise ValueError(
                 f'Safety check failed: '
                 f'only {len(catalog)} channels'
             )
 
         def check(favorite: dict):
-
             candidates = candidates_for(
                 favorite,
                 all_channels,
@@ -1503,7 +1738,6 @@ def build(
         with ThreadPoolExecutor(
             max_workers=workers
         ) as pool:
-
             results = list(
                 pool.map(
                     check,
@@ -1511,8 +1745,6 @@ def build(
                 )
             )
 
-        # Search independent fallback playlists
-        # for missing or non-working favorites.
         results = apply_fallback_sources(
             results,
             config,
@@ -1549,23 +1781,54 @@ def build(
             if detail['name'] not in found
         ]
 
+        original_catalog_size = len(catalog)
+
+        original_catalog_keys = {
+            channel_key(channel)
+            for channel in catalog
+        }
+
         catalog = apply_favorite_selections(
             catalog,
             selections
         )
 
+        if not original_catalog_keys.issubset({
+            channel_key(channel)
+            for channel in catalog
+        }):
+            raise ValueError(
+                'A-Z catalog lost an existing channel identity'
+            )
+
         if len(catalog) < int(
             config['minimum_channels']
         ):
-
             raise ValueError(
                 'Safety check failed after applying favorites'
             )
 
+        guide_urls, epg_ids, epg_reports = (
+            load_epg_metadata(
+                config,
+                [
+                    *catalog,
+                    *(
+                        channel
+                        for _, channel in selections
+                    )
+                ],
+                source_files
+            )
+        )
+
+        epg_urls.extend(guide_urls)
+
         playlist = render_selected(
             catalog,
             epg_urls,
-            selections
+            selections,
+            epg_ids
         )
 
         reparsed, _ = parse_m3u(
@@ -1573,11 +1836,11 @@ def build(
         )
 
         expected_entries = (
-            len(catalog) + len(found)
+            len(catalog)
+            + len(found)
         )
 
         if len(reparsed) != expected_entries:
-
             raise ValueError(
                 f'Output validation failed: '
                 f'{len(reparsed)} of '
@@ -1587,11 +1850,11 @@ def build(
         counts: dict[str, int] = {}
 
         for channel in catalog:
-
             resolution = quality(channel)
 
             counts[resolution] = (
-                counts.get(resolution, 0) + 1
+                counts.get(resolution, 0)
+                + 1
             )
 
         report = {
@@ -1603,9 +1866,56 @@ def build(
 
             'sources': source_reports,
 
+            'version': VERSION,
+
             'source_entries': len(all_channels),
 
             'catalog_channels': len(catalog),
+
+            'original_catalog_channels': original_catalog_size,
+
+            'epg': {
+                'sources': epg_reports,
+
+                'urls': list(
+                    dict.fromkeys(epg_urls)
+                ),
+
+                'matched_catalog_channels': sum(
+                    channel_key(channel) in epg_ids
+                    for channel in catalog
+                ),
+
+                'matched_favorites': sum(
+                    channel_key(channel) in epg_ids
+                    for _, channel in selections
+                ),
+
+                'note': (
+                    'ID-list match only; '
+                    'programme coverage in IPTVX must be checked.'
+                )
+            },
+
+            'favorite_entries': [
+                {
+                    'name': name,
+
+                    'source_name': channel.name,
+
+                    'source_tvg_id': (
+                        channel.attrs.get('tvg-id')
+                    ),
+
+                    'exported_tvg_id': epg_ids.get(
+                        channel_key(channel),
+                        channel.attrs.get('tvg-id')
+                    ),
+
+                    'group': 'Favorites'
+                }
+                for name, channel in selections
+            ],
 
             'output_entries': expected_entries,
 
@@ -1616,6 +1926,14 @@ def build(
             'favorites_found': found,
 
             'favorites_missing': missing,
+
+            'favorites_not_found': [
+                detail['name']
+                for detail in details
+                if detail['status'] == 'not_found'
+            ],
+
+            'favorites_excluded': missing,
 
             'favorites_working': [
                 detail['name']
@@ -1646,7 +1964,10 @@ def build(
             'last_good_output_retained': False,
 
             'note': (
-                'Video samples are checked from the runner only. '
+                'Video samples and mostly-black frames '
+                'are checked from the runner only. '
+                'This does not identify programme content '
+                'or rights slates. '
                 'A-Z is untested. '
                 'Language is based on source classification, '
                 'not speech analysis. '
@@ -1671,7 +1992,6 @@ def build(
         return 0
 
     except Exception as exc:
-
         report = {
             'status': 'failed',
 
@@ -1681,7 +2001,9 @@ def build(
 
             'sources': source_reports,
 
-            'error': f'{type(exc).__name__}: {exc}',
+            'error': (
+                f'{type(exc).__name__}: {exc}'
+            ),
 
             'last_good_output_retained': (
                 output_path.exists()
@@ -1710,7 +2032,6 @@ def build(
 
 
 def main() -> int:
-
     parser = argparse.ArgumentParser()
 
     parser.add_argument(
