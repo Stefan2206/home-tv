@@ -5,7 +5,8 @@
     "https://iptv-org.github.io/iptv/languages/eng.m3u",
     "https://iptv-org.github.io/iptv/countries/uk.m3u",
     "https://iptv-org.github.io/iptv/countries/us.m3u",
-    "https://iptv-org.github.io/iptv/index.m3u"
+    "https://iptv-org.github.io/iptv/index.m3u",
+    "https://iptv-org.github.io/iptv/index.category.m3u"
   ],
   "fallback_sources": [
     {
@@ -34,7 +35,13 @@
     {
       "name": "ZDF",
       "tvg_ids": ["ZDF.de"],
-      "aliases": []
+      "aliases": [],
+      "device_preference": {
+        "sources": [
+          "https://iptv-org.github.io/iptv/languages/deu.m3u"
+        ],
+        "source_names": ["ZDF"]
+      }
     },
     {
       "name": "3sat",
@@ -44,7 +51,22 @@
     {
       "name": "SAT.1",
       "tvg_ids": ["SAT1.de"],
-      "aliases": ["SAT.1", "Sat 1"]
+      "aliases": [
+        "SAT.1",
+        "Sat 1",
+        "SAT.1 (Germany)",
+        "SAT.1 Deutschland",
+        "SAT.1 (Deutschland)",
+        "SAT.1 Schweiz",
+        "SAT.1 (Switzerland)",
+        "SAT.1 (Schweiz)",
+        "SAT.1 Österreich",
+        "SAT.1 (Austria)",
+        "SAT.1 (Österreich)",
+        "SAT.1 Austria"
+      ],
+      "allow_source_alias_match": true,
+      "alias_language": "deu"
     },
     {
       "name": "RTL",
@@ -74,12 +96,26 @@
     {
       "name": "ARTE",
       "tvg_ids": ["arte.de"],
-      "aliases": []
+      "aliases": ["arte (Germany)"],
+      "device_preference": {
+        "sources": [
+          "https://iptv-org.github.io/iptv/languages/deu.m3u"
+        ],
+        "source_names": [
+          "arte (Germany)",
+          "arte (Germany) HD"
+        ]
+      }
     },
     {
       "name": "DMAX",
       "tvg_ids": ["DMAX.de"],
-      "aliases": []
+      "aliases": [
+        "DMAX",
+        "DMAX (Germany)"
+      ],
+      "allow_source_alias_match": true,
+      "alias_language": "deu"
     },
     {
       "name": "HSE",
@@ -99,7 +135,13 @@
     {
       "name": "Kabel Eins",
       "tvg_ids": ["kabeleins.de"],
-      "aliases": []
+      "aliases": ["kabel eins"],
+      "device_preference": {
+        "sources": [
+          "https://iptv-org.github.io/iptv/languages/deu.m3u"
+        ],
+        "source_names": ["kabel eins"]
+      }
     },
     {
       "name": "ProSieben",
@@ -138,13 +180,20 @@
     },
     {
       "name": "13th Street",
-      "tvg_ids": ["13thStreet.de"],
-      "aliases": []
+      "tvg_ids": [
+        "13thStreet.de",
+        "13thStreetUniversal.de"
+      ],
+      "aliases": ["13th Street"],
+      "allow_source_alias_match": true,
+      "alias_language": "deu"
     },
     {
       "name": "Animal Planet",
       "tvg_ids": ["AnimalPlanet.de"],
-      "aliases": []
+      "aliases": ["Animal Planet"],
+      "allow_source_alias_match": true,
+      "alias_language": "deu"
     },
     {
       "name": "TeleZüri",
@@ -171,10 +220,30 @@
         "HGTV US",
         "HGTV USA",
         "HGTV Canada",
-        "Home and Garden TV"
+        "Home and Garden TV",
+        "HGTV Asia",
+        "HGTV UK",
+        "HGTV Australia"
       ],
       "language": "eng",
       "strict_language": true
+    },
+    {
+      "name": "HGTV Deutsch",
+      "tvg_ids": ["HGTV.de"],
+      "aliases": [
+        "HGTV (Germany)",
+        "HGTV Deutschland",
+        "HGTV Germany"
+      ],
+      "language": "deu",
+      "strict_language": true,
+      "device_preference": {
+        "sources": [
+          "https://iptv-org.github.io/iptv/languages/deu.m3u"
+        ],
+        "source_names": ["HGTV (Germany)"]
+      }
     },
     {
       "name": "TLC English",
@@ -184,12 +253,29 @@
         "TLC.ca"
       ],
       "aliases": [
+        "TLC",
         "TLC UK",
+        "TLC (United Kingdom)",
         "TLC US",
         "TLC USA",
-        "TLC Canada"
+        "TLC (United States)",
+        "TLC Canada",
+        "TLC Asia",
+        "TLC Australia",
+        "TLC New Zealand"
       ],
       "language": "eng",
+      "strict_language": true
+    },
+    {
+      "name": "TLC Deutsch",
+      "tvg_ids": ["TLC.de"],
+      "aliases": [
+        "TLC (Germany)",
+        "TLC Deutschland",
+        "TLC Germany"
+      ],
+      "language": "deu",
       "strict_language": true
     },
     {
@@ -239,7 +325,10 @@
     {
       "name": "Really UK",
       "tvg_ids": ["Really.uk"],
-      "aliases": ["Really", "Really UK"],
+      "aliases": [
+        "Really",
+        "Really UK"
+      ],
       "language": "eng",
       "strict_language": true
     },
@@ -259,7 +348,7 @@
   ],
   "minimum_channels": 1000,
   "request_timeout_seconds": 45,
-  "user_agent": "home-tv-playlist-builder/2.4",
+  "user_agent": "home-tv-playlist-builder/2.5",
   "stream_validation": {
     "enabled": true,
     "scope": "favorites",
@@ -276,6 +365,9 @@
     "remove_failed_channels": true,
     "strict_language_matching": true,
     "require_configured_ids_for_regional_favorites": true,
+    "retain_device_preferred": true,
+    "compare_working_candidates": 3,
+    "include_favorite_alternatives": true,
     "quality_priority": [
       "1080p",
       "720p",
@@ -285,5 +377,8 @@
       "360p",
       "unknown"
     ]
-  }
+  },
+  "optional_source_urls": [
+    "https://iptv-org.github.io/iptv/index.category.m3u"
+  ]
 }
