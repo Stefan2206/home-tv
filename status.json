@@ -1,7 +1,7 @@
 {
   "status": "ok",
-  "started_at": "2026-12-17T05:16:20Z",
-  "finished_at": "2026-12-17T05:17:12Z",
+  "started_at": "2026-12-17T06:27:11Z",
+  "finished_at": "2026-12-17T06:28:03Z",
   "sources": [
     {
       "url": "https://iptv-org.github.io/iptv/countries/de.m3u",
@@ -34,6 +34,11 @@
       "status": "ok"
     },
     {
+      "url": "https://iptv-org.github.io/iptv/index.category.m3u",
+      "entries": 12201,
+      "status": "ok"
+    },
+    {
       "url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",
       "role": "fallback",
       "entries": 2181,
@@ -46,8 +51,8 @@
       "status": "ok"
     }
   ],
-  "version": "2.4",
-  "source_entries": 16919,
+  "version": "2.5",
+  "source_entries": 29120,
   "catalog_channels": 11372,
   "original_catalog_channels": 11371,
   "epg": {
@@ -209,6 +214,13 @@
       "group": "Favorites"
     },
     {
+      "name": "HGTV Deutsch",
+      "source_name": "HGTV (Germany)",
+      "source_tvg_id": "HGTV.de@SD",
+      "exported_tvg_id": "HGTV.de@SD",
+      "group": "Favorites"
+    },
+    {
       "name": "BBC News",
       "source_name": "BBC News",
       "source_tvg_id": "BBCNews.uk",
@@ -223,8 +235,10 @@
       "group": "Favorites"
     }
   ],
-  "output_entries": 11391,
-  "duplicate_candidates_removed": 5548,
+  "output_entries": 11409,
+  "favorite_alternative_entries": 17,
+  "favorites_device_source_match_runner_unverified": [],
+  "duplicate_candidates_removed": 17749,
   "resolution_counts": {
     "SD": 1489,
     "SD/unknown": 2467,
@@ -251,6 +265,7 @@
     "QVC",
     "sixx",
     "HGTV English",
+    "HGTV Deutsch",
     "BBC News",
     "CNN"
   ],
@@ -266,6 +281,7 @@
     "Animal Planet",
     "TeleZüri",
     "TLC English",
+    "TLC Deutsch",
     "Fashion TV",
     "Really UK",
     "Homeful TV"
@@ -290,6 +306,7 @@
     "Animal Planet",
     "TeleZüri",
     "TLC English",
+    "TLC Deutsch",
     "Fashion TV",
     "Really UK",
     "Homeful TV"
@@ -312,6 +329,7 @@
     "QVC",
     "sixx",
     "HGTV English",
+    "HGTV Deutsch",
     "BBC News",
     "CNN"
   ],
@@ -327,6 +345,7 @@
     "Animal Planet",
     "TeleZüri",
     "TLC English",
+    "TLC Deutsch",
     "Fashion TV",
     "Really UK",
     "Homeful TV"
@@ -344,22 +363,44 @@
           "url": "https://daserste-live.ard-mcdn.de/daserste/live/hls/int/master.m3u8",
           "probe_signature": "94b2a60e359b6ebc88158814a8de74c68193da26c10e178190539f977f3a6442",
           "attempt": 1,
+          "status": "failed",
+          "reason": "timeout",
+          "measured_resolution": null
+        },
+        {
+          "channel": "Das Erste HD (1080p)",
+          "tvg_id": "DasErste.de@HD",
+          "url": "https://daserste-live.ard-mcdn.de/daserste/live/hls/int/master.m3u8",
+          "probe_signature": "94b2a60e359b6ebc88158814a8de74c68193da26c10e178190539f977f3a6442",
+          "attempt": 2,
           "status": "working",
-          "reason": "video_decoded"
+          "reason": "video_decoded",
+          "measured_resolution": {
+            "width": 640,
+            "height": 360
+          }
         }
       ],
-      "checked_at": "2026-12-17T05:16:21Z",
+      "checked_at": "2026-12-17T06:27:12Z",
       "last_working": {
         "url": "https://daserste-live.ard-mcdn.de/daserste/live/hls/int/master.m3u8",
         "channel_key": "id:daserste.de",
-        "checked_at": "2026-12-17T05:16:39Z"
+        "checked_at": "2026-12-17T06:27:50Z"
+      },
+      "device_preferred_candidates": 0,
+      "measured_resolution": {
+        "width": 640,
+        "height": 360
       },
       "status": "working",
       "selected_channel": "Das Erste HD (1080p)",
       "selected_tvg_id": "DasErste.de@HD",
-      "selected_quality": "1080p",
+      "selected_quality": "360p",
       "selected_url": "https://daserste-live.ard-mcdn.de/daserste/live/hls/int/master.m3u8",
-      "retained_last_working": false
+      "device_source_name_match": false,
+      "retained_last_working": false,
+      "selected_declared_quality": "1080p",
+      "alternative_entries": []
     },
     {
       "name": "ZDF",
@@ -367,36 +408,45 @@
       "candidate_count": 2,
       "attempts": [
         {
-          "channel": "ZDF HD (540p)",
-          "tvg_id": "ZDF.de@HD",
-          "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/zdf/live.livx/playlist.m3u8",
-          "probe_signature": "88960f531b76eae1e0b792c80100fe9cf0f390b522fb523f24550d26c61b7174",
-          "attempt": 1,
-          "status": "failed",
-          "reason": "ffmpeg_exit_234"
-        },
-        {
           "channel": "ZDF",
           "tvg_id": "ZDF.de@SD",
           "url": "https://dash4.antik.sk/live/test_zdf_avc_25p/playlist.m3u8",
           "probe_signature": "a98267718a4936bcaeee452f08e367a3e0c65ebed60e032f093a8c749b3f69fc",
           "attempt": 1,
           "status": "working",
-          "reason": "video_decoded"
+          "reason": "video_decoded",
+          "measured_resolution": {
+            "width": 1280,
+            "height": 720
+          }
         }
       ],
-      "checked_at": "2026-12-17T05:16:21Z",
+      "checked_at": "2026-12-17T06:27:12Z",
       "last_working": {
         "url": "https://dash4.antik.sk/live/test_zdf_avc_25p/playlist.m3u8",
         "channel_key": "id:zdf.de",
-        "checked_at": "2026-12-17T05:16:28Z"
+        "checked_at": "2026-12-17T06:27:17Z"
+      },
+      "device_preferred_candidates": 1,
+      "measured_resolution": {
+        "width": 1280,
+        "height": 720
       },
       "status": "working",
       "selected_channel": "ZDF",
       "selected_tvg_id": "ZDF.de@SD",
-      "selected_quality": "SD/unknown",
+      "selected_quality": "720p",
       "selected_url": "https://dash4.antik.sk/live/test_zdf_avc_25p/playlist.m3u8",
-      "retained_last_working": false
+      "device_source_name_match": true,
+      "retained_last_working": false,
+      "selected_declared_quality": "SD/unknown",
+      "alternative_entries": [
+        {
+          "name": "ZDF HD (540p)",
+          "tvg_id": "ZDF.de@HD",
+          "source": "https://iptv-org.github.io/iptv/countries/de.m3u"
+        }
+      ]
     },
     {
       "name": "3sat",
@@ -410,37 +460,52 @@
           "probe_signature": "f6fa1b9225e929561a715cc8fbc1f4a808d71932431e969399ccbae6d76069a8",
           "attempt": 1,
           "status": "working",
-          "reason": "video_decoded"
+          "reason": "video_decoded",
+          "measured_resolution": {
+            "width": 1280,
+            "height": 720
+          }
         }
       ],
-      "checked_at": "2026-12-17T05:16:21Z",
+      "checked_at": "2026-12-17T06:27:13Z",
       "last_working": {
         "url": "https://dash4.antik.sk/live/test_drei_sat_tizen/playlist.m3u8",
         "channel_key": "id:3sat.de",
-        "checked_at": "2026-12-17T05:16:25Z"
+        "checked_at": "2026-12-17T06:27:16Z"
+      },
+      "device_preferred_candidates": 0,
+      "measured_resolution": {
+        "width": 1280,
+        "height": 720
       },
       "status": "working",
       "selected_channel": "3sat",
       "selected_tvg_id": "3sat.de@SD",
-      "selected_quality": "SD/unknown",
+      "selected_quality": "720p",
       "selected_url": "https://dash4.antik.sk/live/test_drei_sat_tizen/playlist.m3u8",
-      "retained_last_working": false
+      "device_source_name_match": false,
+      "retained_last_working": false,
+      "selected_declared_quality": "SD/unknown",
+      "alternative_entries": []
     },
     {
       "name": "SAT.1",
       "language": null,
       "candidate_count": 0,
       "attempts": [],
-      "checked_at": "2026-12-17T05:16:21Z",
+      "checked_at": "2026-12-17T06:27:13Z",
       "last_working": null,
+      "device_preferred_candidates": 0,
       "status": "not_found",
       "selected_channel": null,
       "selected_tvg_id": null,
       "selected_quality": null,
       "selected_url": null,
+      "device_source_name_match": false,
       "retained_last_working": false,
       "fallback_candidate_count": 0,
-      "fallback_status": "not_found"
+      "fallback_status": "not_found",
+      "alternative_entries": []
     },
     {
       "name": "RTL",
@@ -454,21 +519,33 @@
           "probe_signature": "fca312891362ac44135e41750dfd0a6a4f420597a65e7a40e4ba96ab6762ae9f",
           "attempt": 1,
           "status": "working",
-          "reason": "video_decoded"
+          "reason": "video_decoded",
+          "measured_resolution": {
+            "width": 720,
+            "height": 576
+          }
         }
       ],
-      "checked_at": "2026-12-17T05:16:21Z",
+      "checked_at": "2026-12-17T06:27:13Z",
       "last_working": {
         "url": "https://dash4.antik.sk/live/test_rtl_ger_tizen/playlist.m3u8",
         "channel_key": "id:rtl.de",
-        "checked_at": "2026-12-17T05:16:24Z"
+        "checked_at": "2026-12-17T06:27:17Z"
+      },
+      "device_preferred_candidates": 0,
+      "measured_resolution": {
+        "width": 720,
+        "height": 576
       },
       "status": "working",
       "selected_channel": "RTL (Germany)",
       "selected_tvg_id": "RTL.de@SD",
-      "selected_quality": "SD/unknown",
+      "selected_quality": "576p",
       "selected_url": "https://dash4.antik.sk/live/test_rtl_ger_tizen/playlist.m3u8",
-      "retained_last_working": false
+      "device_source_name_match": false,
+      "retained_last_working": false,
+      "selected_declared_quality": "SD/unknown",
+      "alternative_entries": []
     },
     {
       "name": "RTL Zwei Schweiz (540p)",
@@ -482,21 +559,33 @@
           "probe_signature": "5c804817e399a167f07cf3a273138ea51dabdc7578ab4f0aec27da98931dc040",
           "attempt": 1,
           "status": "working",
-          "reason": "video_decoded"
+          "reason": "video_decoded",
+          "measured_resolution": {
+            "width": 960,
+            "height": 540
+          }
         }
       ],
-      "checked_at": "2026-12-17T05:16:21Z",
+      "checked_at": "2026-12-17T06:27:13Z",
       "last_working": {
         "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/rtlzwei_ch/live.livx/playlist.m3u8",
         "channel_key": "id:rtlzwei.de@schweiz",
-        "checked_at": "2026-12-17T05:16:30Z"
+        "checked_at": "2026-12-17T06:27:21Z"
+      },
+      "device_preferred_candidates": 0,
+      "measured_resolution": {
+        "width": 960,
+        "height": 540
       },
       "status": "working",
       "selected_channel": "RTL Zwei Schweiz (540p)",
       "selected_tvg_id": "RTLZwei.de@Schweiz",
       "selected_quality": "540p",
       "selected_url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/rtlzwei_ch/live.livx/playlist.m3u8",
-      "retained_last_working": false
+      "device_source_name_match": false,
+      "retained_last_working": false,
+      "selected_declared_quality": "540p",
+      "alternative_entries": []
     },
     {
       "name": "VOX",
@@ -510,21 +599,33 @@
           "probe_signature": "605c5ed7b0223d92879b99d4d1354b7a92e8ffd5b4fb0d3bfe725f61044601c8",
           "attempt": 1,
           "status": "working",
-          "reason": "video_decoded"
+          "reason": "video_decoded",
+          "measured_resolution": {
+            "width": 720,
+            "height": 576
+          }
         }
       ],
-      "checked_at": "2026-12-17T05:16:21Z",
+      "checked_at": "2026-12-17T06:27:13Z",
       "last_working": {
         "url": "https://dash4.antik.sk/live/test_vox_tizen/playlist.m3u8",
         "channel_key": "id:vox.de",
-        "checked_at": "2026-12-17T05:16:25Z"
+        "checked_at": "2026-12-17T06:27:17Z"
+      },
+      "device_preferred_candidates": 0,
+      "measured_resolution": {
+        "width": 720,
+        "height": 576
       },
       "status": "working",
       "selected_channel": "VOX",
       "selected_tvg_id": "VOX.de@SD",
-      "selected_quality": "SD/unknown",
+      "selected_quality": "576p",
       "selected_url": "https://dash4.antik.sk/live/test_vox_tizen/playlist.m3u8",
-      "retained_last_working": false
+      "device_source_name_match": false,
+      "retained_last_working": false,
+      "selected_declared_quality": "SD/unknown",
+      "alternative_entries": []
     },
     {
       "name": "n-tv",
@@ -538,21 +639,44 @@
           "probe_signature": "8ab821965511e8818838639a63c1bcc13eb26299aa9799cc9a21ebfa07d0c690",
           "attempt": 1,
           "status": "working",
-          "reason": "video_decoded"
+          "reason": "video_decoded",
+          "measured_resolution": {
+            "width": 720,
+            "height": 576
+          }
         }
       ],
-      "checked_at": "2026-12-17T05:16:24Z",
+      "checked_at": "2026-12-17T06:27:16Z",
       "last_working": {
         "url": "https://dash4.antik.sk/live/test_ntv_tizen/playlist.m3u8",
         "channel_key": "id:ntv.de",
-        "checked_at": "2026-12-17T05:16:28Z"
+        "checked_at": "2026-12-17T06:27:20Z"
+      },
+      "device_preferred_candidates": 0,
+      "measured_resolution": {
+        "width": 720,
+        "height": 576
       },
       "status": "working",
       "selected_channel": "n-tv",
       "selected_tvg_id": "ntv.de@SD",
-      "selected_quality": "SD/unknown",
+      "selected_quality": "576p",
       "selected_url": "https://dash4.antik.sk/live/test_ntv_tizen/playlist.m3u8",
-      "retained_last_working": false
+      "device_source_name_match": false,
+      "retained_last_working": false,
+      "selected_declared_quality": "SD/unknown",
+      "alternative_entries": [
+        {
+          "name": "NTV+",
+          "tvg_id": "NTVPlus.ca@SD",
+          "source": "https://iptv-org.github.io/iptv/languages/eng.m3u"
+        },
+        {
+          "name": "ntv (720p)",
+          "tvg_id": "ntv.al@SD",
+          "source": "https://iptv-org.github.io/iptv/index.m3u"
+        }
+      ]
     },
     {
       "name": "WELT",
@@ -566,21 +690,33 @@
           "probe_signature": "87bae31b7ce39112962640feb3ce8cbd398b3952d63492a91abc29a609b362c2",
           "attempt": 1,
           "status": "working",
-          "reason": "video_decoded"
+          "reason": "video_decoded",
+          "measured_resolution": {
+            "width": 720,
+            "height": 576
+          }
         }
       ],
-      "checked_at": "2026-12-17T05:16:25Z",
+      "checked_at": "2026-12-17T06:27:17Z",
       "last_working": {
         "url": "https://dash4.antik.sk/live/test_welt_tizen/playlist.m3u8",
         "channel_key": "id:welt.de",
-        "checked_at": "2026-12-17T05:16:29Z"
+        "checked_at": "2026-12-17T06:27:20Z"
+      },
+      "device_preferred_candidates": 0,
+      "measured_resolution": {
+        "width": 720,
+        "height": 576
       },
       "status": "working",
       "selected_channel": "WELT",
       "selected_tvg_id": "WELT.de@SD",
-      "selected_quality": "SD/unknown",
+      "selected_quality": "576p",
       "selected_url": "https://dash4.antik.sk/live/test_welt_tizen/playlist.m3u8",
-      "retained_last_working": false
+      "device_source_name_match": false,
+      "retained_last_working": false,
+      "selected_declared_quality": "SD/unknown",
+      "alternative_entries": []
     },
     {
       "name": "ARTE",
@@ -588,36 +724,45 @@
       "candidate_count": 2,
       "attempts": [
         {
-          "channel": "arte (Germany) (720p) [Geo-blocked]",
-          "tvg_id": "arte.de@SD",
-          "url": "https://artesimulcast.akamaized.net/hls/live/2030993/artelive_de/index.m3u8",
-          "probe_signature": "fda6f1b9846a035e7d2ee130525d7d8e54be36c3ea8493fefa8ff7e731a0e8f5",
-          "attempt": 1,
-          "status": "failed",
-          "reason": "ffmpeg_exit_8"
-        },
-        {
           "channel": "arte (Germany) HD",
           "tvg_id": "arte.de@HD",
           "url": "https://dash4.antik.sk/live/test_arte_avc_25p/playlist.m3u8",
           "probe_signature": "5266ae3d39eb035a53d79c4b198776b39f125324b76ae0658ab8d44feca75b63",
           "attempt": 1,
           "status": "working",
-          "reason": "video_decoded"
+          "reason": "video_decoded",
+          "measured_resolution": {
+            "width": 1280,
+            "height": 720
+          }
         }
       ],
-      "checked_at": "2026-12-17T05:16:25Z",
+      "checked_at": "2026-12-17T06:27:17Z",
       "last_working": {
         "url": "https://dash4.antik.sk/live/test_arte_avc_25p/playlist.m3u8",
         "channel_key": "id:arte.de",
-        "checked_at": "2026-12-17T05:16:29Z"
+        "checked_at": "2026-12-17T06:27:21Z"
+      },
+      "device_preferred_candidates": 1,
+      "measured_resolution": {
+        "width": 1280,
+        "height": 720
       },
       "status": "working",
       "selected_channel": "arte (Germany) HD",
       "selected_tvg_id": "arte.de@HD",
-      "selected_quality": "HD-unspecified",
+      "selected_quality": "720p",
       "selected_url": "https://dash4.antik.sk/live/test_arte_avc_25p/playlist.m3u8",
-      "retained_last_working": false
+      "device_source_name_match": true,
+      "retained_last_working": false,
+      "selected_declared_quality": "HD-unspecified",
+      "alternative_entries": [
+        {
+          "name": "arte (Germany) (720p) [Geo-blocked]",
+          "tvg_id": "arte.de@SD",
+          "source": "https://iptv-org.github.io/iptv/countries/de.m3u"
+        }
+      ]
     },
     {
       "name": "DMAX",
@@ -631,7 +776,8 @@
           "probe_signature": "028ca709f86af144e86e953d67d3f9a2fa98fc5f37e8c14dd0f1c8c534659beb",
           "attempt": 1,
           "status": "failed",
-          "reason": "ffmpeg_exit_8"
+          "reason": "ffmpeg_exit_8",
+          "measured_resolution": null
         },
         {
           "channel": "DMAX (Germany) (576p) [Geo-blocked]",
@@ -640,7 +786,8 @@
           "probe_signature": "af053ddef1a600330f4b0c161658c1207d0e12ef1b8b8afcb60b0aca2dba39e0",
           "attempt": 1,
           "status": "failed",
-          "reason": "ffmpeg_exit_146"
+          "reason": "ffmpeg_exit_146",
+          "measured_resolution": null
         },
         {
           "channel": "DMAX (Germany) HD (576p)",
@@ -649,7 +796,8 @@
           "probe_signature": "028ca709f86af144e86e953d67d3f9a2fa98fc5f37e8c14dd0f1c8c534659beb",
           "attempt": 2,
           "status": "failed",
-          "reason": "ffmpeg_exit_8"
+          "reason": "ffmpeg_exit_8",
+          "measured_resolution": null
         },
         {
           "channel": "DMAX (Germany) (576p) [Geo-blocked]",
@@ -658,19 +806,34 @@
           "probe_signature": "af053ddef1a600330f4b0c161658c1207d0e12ef1b8b8afcb60b0aca2dba39e0",
           "attempt": 2,
           "status": "failed",
-          "reason": "ffmpeg_exit_146"
+          "reason": "ffmpeg_exit_146",
+          "measured_resolution": null
         }
       ],
-      "checked_at": "2026-12-17T05:16:28Z",
+      "checked_at": "2026-12-17T06:27:17Z",
       "last_working": null,
+      "device_preferred_candidates": 0,
       "status": "unavailable",
       "selected_channel": null,
       "selected_tvg_id": null,
       "selected_quality": null,
       "selected_url": null,
+      "device_source_name_match": false,
       "retained_last_working": false,
       "fallback_candidate_count": 0,
-      "fallback_status": "not_found"
+      "fallback_status": "not_found",
+      "alternative_entries": [
+        {
+          "name": "DMAX (Germany) (576p) [Geo-blocked]",
+          "tvg_id": "DMAX.de@SD",
+          "source": "https://iptv-org.github.io/iptv/countries/de.m3u"
+        },
+        {
+          "name": "DMAX (Germany) HD (576p)",
+          "tvg_id": "DMAX.de@HD",
+          "source": "https://iptv-org.github.io/iptv/countries/de.m3u"
+        }
+      ]
     },
     {
       "name": "HSE",
@@ -683,31 +846,34 @@
           "url": "https://hse24.akamaized.net/hls/live/2006663/hse24/playlist.m3u8",
           "probe_signature": "cc60b50fbe2e0297c1bbec38767f447e4a852c8ba2ddcf8e91f30ecf74e04559",
           "attempt": 1,
-          "status": "failed",
-          "reason": "timeout"
-        },
-        {
-          "channel": "HSE (1080p)",
-          "tvg_id": "HSE.de@SD",
-          "url": "https://hse24.akamaized.net/hls/live/2006663/hse24/playlist.m3u8",
-          "probe_signature": "cc60b50fbe2e0297c1bbec38767f447e4a852c8ba2ddcf8e91f30ecf74e04559",
-          "attempt": 2,
           "status": "working",
-          "reason": "video_decoded"
+          "reason": "video_decoded",
+          "measured_resolution": {
+            "width": 1920,
+            "height": 1080
+          }
         }
       ],
-      "checked_at": "2026-12-17T05:16:28Z",
+      "checked_at": "2026-12-17T06:27:20Z",
       "last_working": {
         "url": "https://hse24.akamaized.net/hls/live/2006663/hse24/playlist.m3u8",
         "channel_key": "id:hse.de",
-        "checked_at": "2026-12-17T05:17:10Z"
+        "checked_at": "2026-12-17T06:27:38Z"
+      },
+      "device_preferred_candidates": 0,
+      "measured_resolution": {
+        "width": 1920,
+        "height": 1080
       },
       "status": "working",
       "selected_channel": "HSE (1080p)",
       "selected_tvg_id": "HSE.de@SD",
       "selected_quality": "1080p",
       "selected_url": "https://hse24.akamaized.net/hls/live/2006663/hse24/playlist.m3u8",
-      "retained_last_working": false
+      "device_source_name_match": false,
+      "retained_last_working": false,
+      "selected_declared_quality": "1080p",
+      "alternative_entries": []
     },
     {
       "name": "HSE Extra",
@@ -721,21 +887,33 @@
           "probe_signature": "e58588e25bc5c2e24dbfbdeeb2c9afd4753de0df0ea3d3843ecfff184487510e",
           "attempt": 1,
           "status": "working",
-          "reason": "video_decoded"
+          "reason": "video_decoded",
+          "measured_resolution": {
+            "width": 1920,
+            "height": 1080
+          }
         }
       ],
-      "checked_at": "2026-12-17T05:16:29Z",
+      "checked_at": "2026-12-17T06:27:20Z",
       "last_working": {
         "url": "https://hse24extra.akamaized.net/hls/live/2006596/hse24extra/playlist.m3u8",
         "channel_key": "id:hseextra.de",
-        "checked_at": "2026-12-17T05:16:44Z"
+        "checked_at": "2026-12-17T06:27:38Z"
+      },
+      "device_preferred_candidates": 0,
+      "measured_resolution": {
+        "width": 1920,
+        "height": 1080
       },
       "status": "working",
       "selected_channel": "HSE Extra (1080p)",
       "selected_tvg_id": "HSEExtra.de@SD",
       "selected_quality": "1080p",
       "selected_url": "https://hse24extra.akamaized.net/hls/live/2006596/hse24extra/playlist.m3u8",
-      "retained_last_working": false
+      "device_source_name_match": false,
+      "retained_last_working": false,
+      "selected_declared_quality": "1080p",
+      "alternative_entries": []
     },
     {
       "name": "HSE Trend",
@@ -749,21 +927,33 @@
           "probe_signature": "a17e6c59fe1e15b4d5c90be177db0c90a531cae28057337c144a653731ecb262",
           "attempt": 1,
           "status": "working",
-          "reason": "video_decoded"
+          "reason": "video_decoded",
+          "measured_resolution": {
+            "width": 1024,
+            "height": 576
+          }
         }
       ],
-      "checked_at": "2026-12-17T05:16:29Z",
+      "checked_at": "2026-12-17T06:27:21Z",
       "last_working": {
         "url": "https://hse24trend.akamaized.net/hls/live/2006597/hse24trend/playlist.m3u8",
         "channel_key": "id:hsetrend.de",
-        "checked_at": "2026-12-17T05:16:48Z"
+        "checked_at": "2026-12-17T06:27:36Z"
+      },
+      "device_preferred_candidates": 0,
+      "measured_resolution": {
+        "width": 1024,
+        "height": 576
       },
       "status": "working",
       "selected_channel": "HSE Trend (576p)",
       "selected_tvg_id": "HSETrend.de@SD",
       "selected_quality": "576p",
       "selected_url": "https://hse24trend.akamaized.net/hls/live/2006597/hse24trend/playlist.m3u8",
-      "retained_last_working": false
+      "device_source_name_match": false,
+      "retained_last_working": false,
+      "selected_declared_quality": "576p",
+      "alternative_entries": []
     },
     {
       "name": "Kabel Eins",
@@ -777,21 +967,33 @@
           "probe_signature": "ac0e492f9ef5275734930a19b56d5f4037b71f38f512e1c9a673bb1e34d0e1fe",
           "attempt": 1,
           "status": "working",
-          "reason": "video_decoded"
+          "reason": "video_decoded",
+          "measured_resolution": {
+            "width": 1920,
+            "height": 1080
+          }
         }
       ],
-      "checked_at": "2026-12-17T05:16:30Z",
+      "checked_at": "2026-12-17T06:27:21Z",
       "last_working": {
         "url": "https://dash4.antik.sk/live/test_kabel_eins_tizen/playlist.m3u8",
         "channel_key": "id:kabeleins.de",
-        "checked_at": "2026-12-17T05:16:34Z"
+        "checked_at": "2026-12-17T06:27:25Z"
+      },
+      "device_preferred_candidates": 1,
+      "measured_resolution": {
+        "width": 1920,
+        "height": 1080
       },
       "status": "working",
       "selected_channel": "kabel eins",
       "selected_tvg_id": "kabeleins.de@SD",
-      "selected_quality": "SD/unknown",
+      "selected_quality": "1080p",
       "selected_url": "https://dash4.antik.sk/live/test_kabel_eins_tizen/playlist.m3u8",
-      "retained_last_working": false
+      "device_source_name_match": true,
+      "retained_last_working": false,
+      "selected_declared_quality": "SD/unknown",
+      "alternative_entries": []
     },
     {
       "name": "ProSieben",
@@ -805,21 +1007,33 @@
           "probe_signature": "813414c0a3fd496ee759bb33280606b0c4eb02099efc3902816b243935047109",
           "attempt": 1,
           "status": "working",
-          "reason": "video_decoded"
+          "reason": "video_decoded",
+          "measured_resolution": {
+            "width": 1920,
+            "height": 1080
+          }
         }
       ],
-      "checked_at": "2026-12-17T05:16:34Z",
+      "checked_at": "2026-12-17T06:27:25Z",
       "last_working": {
         "url": "https://dash4.antik.sk/live/test_pro_sieben_tizen/playlist.m3u8",
         "channel_key": "id:prosieben.de",
-        "checked_at": "2026-12-17T05:16:38Z"
+        "checked_at": "2026-12-17T06:27:29Z"
+      },
+      "device_preferred_candidates": 0,
+      "measured_resolution": {
+        "width": 1920,
+        "height": 1080
       },
       "status": "working",
       "selected_channel": "ProSieben (1080p)",
       "selected_tvg_id": "ProSieben.de@SD",
       "selected_quality": "1080p",
       "selected_url": "https://dash4.antik.sk/live/test_pro_sieben_tizen/playlist.m3u8",
-      "retained_last_working": false
+      "device_source_name_match": false,
+      "retained_last_working": false,
+      "selected_declared_quality": "1080p",
+      "alternative_entries": []
     },
     {
       "name": "QVC",
@@ -833,21 +1047,33 @@
           "probe_signature": "074e0fb2269c1329cd2afee7661d091089b0b69f04947445939927275f149dd9",
           "attempt": 1,
           "status": "working",
-          "reason": "video_decoded"
+          "reason": "video_decoded",
+          "measured_resolution": {
+            "width": 960,
+            "height": 540
+          }
         }
       ],
-      "checked_at": "2026-12-17T05:16:38Z",
+      "checked_at": "2026-12-17T06:27:29Z",
       "last_working": {
         "url": "https://qvcde-live.akamaized.net/hls/live/2097104/qvc/master.m3u8",
         "channel_key": "id:qvc.de",
-        "checked_at": "2026-12-17T05:16:44Z"
+        "checked_at": "2026-12-17T06:27:36Z"
+      },
+      "device_preferred_candidates": 0,
+      "measured_resolution": {
+        "width": 960,
+        "height": 540
       },
       "status": "working",
       "selected_channel": "QVC (Germany) (720p)",
       "selected_tvg_id": "QVC.de@SD",
-      "selected_quality": "720p",
+      "selected_quality": "540p",
       "selected_url": "https://qvcde-live.akamaized.net/hls/live/2097104/qvc/master.m3u8",
-      "retained_last_working": false
+      "device_source_name_match": false,
+      "retained_last_working": false,
+      "selected_declared_quality": "720p",
+      "alternative_entries": []
     },
     {
       "name": "QVC Style",
@@ -861,7 +1087,8 @@
           "probe_signature": "1b24a08abac8bfe8d4b5247235a5e58e6485da5398f78d3608de7c7e739077ac",
           "attempt": 1,
           "status": "failed",
-          "reason": "ffmpeg_exit_234"
+          "reason": "ffmpeg_exit_234",
+          "measured_resolution": null
         },
         {
           "channel": "QVC Style (Germany) (540p)",
@@ -870,19 +1097,29 @@
           "probe_signature": "1b24a08abac8bfe8d4b5247235a5e58e6485da5398f78d3608de7c7e739077ac",
           "attempt": 2,
           "status": "failed",
-          "reason": "ffmpeg_exit_234"
+          "reason": "ffmpeg_exit_234",
+          "measured_resolution": null
         }
       ],
-      "checked_at": "2026-12-17T05:16:39Z",
+      "checked_at": "2026-12-17T06:27:32Z",
       "last_working": null,
+      "device_preferred_candidates": 0,
       "status": "unavailable",
       "selected_channel": null,
       "selected_tvg_id": null,
       "selected_quality": null,
       "selected_url": null,
+      "device_source_name_match": false,
       "retained_last_working": false,
       "fallback_candidate_count": 0,
-      "fallback_status": "not_found"
+      "fallback_status": "not_found",
+      "alternative_entries": [
+        {
+          "name": "QVC Style (Germany) (540p)",
+          "tvg_id": "QVCStyle.de@SD",
+          "source": "https://iptv-org.github.io/iptv/countries/de.m3u"
+        }
+      ]
     },
     {
       "name": "QVC Zwei",
@@ -896,7 +1133,8 @@
           "probe_signature": "3d19f71c173e838ad0e611dad5877f85e6d3db026dc198070f9ad7ea0eece767",
           "attempt": 1,
           "status": "failed",
-          "reason": "ffmpeg_exit_234"
+          "reason": "ffmpeg_exit_234",
+          "measured_resolution": null
         },
         {
           "channel": "QVC Zwei (540p)",
@@ -905,35 +1143,48 @@
           "probe_signature": "3d19f71c173e838ad0e611dad5877f85e6d3db026dc198070f9ad7ea0eece767",
           "attempt": 2,
           "status": "failed",
-          "reason": "ffmpeg_exit_234"
+          "reason": "ffmpeg_exit_234",
+          "measured_resolution": null
         }
       ],
-      "checked_at": "2026-12-17T05:16:43Z",
+      "checked_at": "2026-12-17T06:27:36Z",
       "last_working": null,
+      "device_preferred_candidates": 0,
       "status": "unavailable",
       "selected_channel": null,
       "selected_tvg_id": null,
       "selected_quality": null,
       "selected_url": null,
+      "device_source_name_match": false,
       "retained_last_working": false,
       "fallback_candidate_count": 0,
-      "fallback_status": "not_found"
+      "fallback_status": "not_found",
+      "alternative_entries": [
+        {
+          "name": "QVC Zwei (540p)",
+          "tvg_id": "QVCZwei.de@SD",
+          "source": "https://iptv-org.github.io/iptv/countries/de.m3u"
+        }
+      ]
     },
     {
       "name": "Swiss 1",
       "language": null,
       "candidate_count": 0,
       "attempts": [],
-      "checked_at": "2026-12-17T05:16:44Z",
+      "checked_at": "2026-12-17T06:27:37Z",
       "last_working": null,
+      "device_preferred_candidates": 0,
       "status": "not_found",
       "selected_channel": null,
       "selected_tvg_id": null,
       "selected_quality": null,
       "selected_url": null,
+      "device_source_name_match": false,
       "retained_last_working": false,
       "fallback_candidate_count": 0,
-      "fallback_status": "not_found"
+      "fallback_status": "not_found",
+      "alternative_entries": []
     },
     {
       "name": "Tele 5",
@@ -947,7 +1198,8 @@
           "probe_signature": "b2959a5a0b029cd4da2c90411d2caa23fc3b45cf8787af8464f34c2c381417de",
           "attempt": 1,
           "status": "failed",
-          "reason": "ffmpeg_exit_8"
+          "reason": "ffmpeg_exit_8",
+          "measured_resolution": null
         },
         {
           "channel": "TELE 5 (576p)",
@@ -956,19 +1208,29 @@
           "probe_signature": "b2959a5a0b029cd4da2c90411d2caa23fc3b45cf8787af8464f34c2c381417de",
           "attempt": 2,
           "status": "failed",
-          "reason": "ffmpeg_exit_8"
+          "reason": "ffmpeg_exit_8",
+          "measured_resolution": null
         }
       ],
-      "checked_at": "2026-12-17T05:16:44Z",
+      "checked_at": "2026-12-17T06:27:37Z",
       "last_working": null,
+      "device_preferred_candidates": 0,
       "status": "unavailable",
       "selected_channel": null,
       "selected_tvg_id": null,
       "selected_quality": null,
       "selected_url": null,
+      "device_source_name_match": false,
       "retained_last_working": false,
       "fallback_candidate_count": 0,
-      "fallback_status": "not_found"
+      "fallback_status": "not_found",
+      "alternative_entries": [
+        {
+          "name": "TELE 5 (576p)",
+          "tvg_id": "TELE5.de@SD",
+          "source": "https://iptv-org.github.io/iptv/countries/de.m3u"
+        }
+      ]
     },
     {
       "name": "VOXup",
@@ -982,7 +1244,8 @@
           "probe_signature": "69c5020767f8a89c833c636e3ce78178f5f46fc9a1778b45b22c3fdbf4344183",
           "attempt": 1,
           "status": "failed",
-          "reason": "ffmpeg_exit_8"
+          "reason": "ffmpeg_exit_8",
+          "measured_resolution": null
         },
         {
           "channel": "Voxup (576p)",
@@ -991,51 +1254,67 @@
           "probe_signature": "69c5020767f8a89c833c636e3ce78178f5f46fc9a1778b45b22c3fdbf4344183",
           "attempt": 2,
           "status": "failed",
-          "reason": "ffmpeg_exit_8"
+          "reason": "ffmpeg_exit_8",
+          "measured_resolution": null
         }
       ],
-      "checked_at": "2026-12-17T05:16:44Z",
+      "checked_at": "2026-12-17T06:27:38Z",
       "last_working": null,
+      "device_preferred_candidates": 0,
       "status": "unavailable",
       "selected_channel": null,
       "selected_tvg_id": null,
       "selected_quality": null,
       "selected_url": null,
+      "device_source_name_match": false,
       "retained_last_working": false,
       "fallback_candidate_count": 0,
-      "fallback_status": "not_found"
+      "fallback_status": "not_found",
+      "alternative_entries": [
+        {
+          "name": "Voxup (576p)",
+          "tvg_id": "Voxup.de@SD",
+          "source": "https://iptv-org.github.io/iptv/countries/de.m3u"
+        }
+      ]
     },
     {
       "name": "13th Street",
       "language": null,
       "candidate_count": 0,
       "attempts": [],
-      "checked_at": "2026-12-17T05:16:45Z",
+      "checked_at": "2026-12-17T06:27:38Z",
       "last_working": null,
+      "device_preferred_candidates": 0,
       "status": "not_found",
       "selected_channel": null,
       "selected_tvg_id": null,
       "selected_quality": null,
       "selected_url": null,
+      "device_source_name_match": false,
       "retained_last_working": false,
       "fallback_candidate_count": 0,
-      "fallback_status": "not_found"
+      "fallback_status": "not_found",
+      "alternative_entries": []
     },
     {
       "name": "Animal Planet",
       "language": null,
       "candidate_count": 0,
       "attempts": [],
-      "checked_at": "2026-12-17T05:16:45Z",
+      "checked_at": "2026-12-17T06:27:39Z",
       "last_working": null,
+      "device_preferred_candidates": 0,
       "status": "not_found",
       "selected_channel": null,
       "selected_tvg_id": null,
       "selected_quality": null,
       "selected_url": null,
+      "device_source_name_match": false,
       "retained_last_working": false,
       "fallback_candidate_count": 0,
-      "fallback_status": "not_found"
+      "fallback_status": "not_found",
+      "alternative_entries": []
     },
     {
       "name": "TeleZüri",
@@ -1049,7 +1328,8 @@
           "probe_signature": "5d7b98c15a619aebb6ff41dcc34677bcc78fc6081f7f6a5249fafb36c22d24c7",
           "attempt": 1,
           "status": "failed",
-          "reason": "ffmpeg_exit_8"
+          "reason": "ffmpeg_exit_8",
+          "measured_resolution": null
         },
         {
           "channel": "TeleZuri (720p)",
@@ -1058,19 +1338,29 @@
           "probe_signature": "5d7b98c15a619aebb6ff41dcc34677bcc78fc6081f7f6a5249fafb36c22d24c7",
           "attempt": 2,
           "status": "failed",
-          "reason": "ffmpeg_exit_8"
+          "reason": "ffmpeg_exit_8",
+          "measured_resolution": null
         }
       ],
-      "checked_at": "2026-12-17T05:16:45Z",
+      "checked_at": "2026-12-17T06:27:39Z",
       "last_working": null,
+      "device_preferred_candidates": 0,
       "status": "unavailable",
       "selected_channel": null,
       "selected_tvg_id": null,
       "selected_quality": null,
       "selected_url": null,
+      "device_source_name_match": false,
       "retained_last_working": false,
       "fallback_candidate_count": 0,
-      "fallback_status": "not_found"
+      "fallback_status": "not_found",
+      "alternative_entries": [
+        {
+          "name": "TeleZuri (720p)",
+          "tvg_id": "TeleZuri.ch@SD",
+          "source": "https://iptv-org.github.io/iptv/languages/deu.m3u"
+        }
+      ]
     },
     {
       "name": "sixx",
@@ -1084,26 +1374,38 @@
           "probe_signature": "57d797874d190663584024116860a7b74570ffa6f95bfbcc9421833cb8ee29e8",
           "attempt": 1,
           "status": "working",
-          "reason": "video_decoded"
+          "reason": "video_decoded",
+          "measured_resolution": {
+            "width": 1920,
+            "height": 1080
+          }
         }
       ],
-      "checked_at": "2026-12-17T05:16:48Z",
+      "checked_at": "2026-12-17T06:27:39Z",
       "last_working": {
         "url": "https://dash4.antik.sk/live/test_sixx_tizen/playlist.m3u8",
         "channel_key": "id:sixx.de",
-        "checked_at": "2026-12-17T05:16:52Z"
+        "checked_at": "2026-12-17T06:27:42Z"
+      },
+      "device_preferred_candidates": 0,
+      "measured_resolution": {
+        "width": 1920,
+        "height": 1080
       },
       "status": "working",
       "selected_channel": "sixx",
       "selected_tvg_id": "sixx.de@SD",
-      "selected_quality": "SD/unknown",
+      "selected_quality": "1080p",
       "selected_url": "https://dash4.antik.sk/live/test_sixx_tizen/playlist.m3u8",
-      "retained_last_working": false
+      "device_source_name_match": false,
+      "retained_last_working": false,
+      "selected_declared_quality": "SD/unknown",
+      "alternative_entries": []
     },
     {
       "name": "HGTV English",
       "language": "eng",
-      "candidate_count": 1,
+      "candidate_count": 2,
       "attempts": [
         {
           "channel": "HGTV (New Zealand) (1080p)",
@@ -1112,37 +1414,154 @@
           "probe_signature": "edfa1359ffbdc8f117a369ab2648be32c35fab8fad91c9d558776b5426447e61",
           "attempt": 1,
           "status": "working",
-          "reason": "video_decoded"
+          "reason": "video_decoded",
+          "measured_resolution": {
+            "width": 480,
+            "height": 270
+          }
+        },
+        {
+          "channel": "HGTV Asia (1080p)",
+          "tvg_id": "HGTVAsia.us@SD",
+          "url": "https://freem3u.xyz/api/live/play.m3u8?vid=99",
+          "probe_signature": "34c4d106451c219707780db52ef545d68742d6a53447e2b4d400dc622d60111b",
+          "attempt": 1,
+          "status": "failed",
+          "reason": "ffmpeg_exit_8",
+          "measured_resolution": null
         }
       ],
-      "checked_at": "2026-12-17T05:16:48Z",
+      "checked_at": "2026-12-17T06:27:41Z",
       "last_working": {
         "url": "https://mediapackage-sky-hgtv-source.fullscreen.nz/index.m3u8",
         "channel_key": "id:hgtv.nz",
-        "checked_at": "2026-12-17T05:16:58Z"
+        "checked_at": "2026-12-17T06:27:54Z"
+      },
+      "device_preferred_candidates": 0,
+      "measured_resolution": {
+        "width": 480,
+        "height": 270
       },
       "status": "working",
       "selected_channel": "HGTV (New Zealand) (1080p)",
       "selected_tvg_id": "HGTV.nz@SD",
-      "selected_quality": "1080p",
+      "selected_quality": "270p",
       "selected_url": "https://mediapackage-sky-hgtv-source.fullscreen.nz/index.m3u8",
-      "retained_last_working": false
+      "device_source_name_match": false,
+      "retained_last_working": false,
+      "selected_declared_quality": "1080p",
+      "alternative_entries": [
+        {
+          "name": "HGTV Asia (1080p)",
+          "tvg_id": "HGTVAsia.us@SD",
+          "source": "https://iptv-org.github.io/iptv/languages/eng.m3u"
+        }
+      ]
+    },
+    {
+      "name": "HGTV Deutsch",
+      "language": "deu",
+      "candidate_count": 1,
+      "attempts": [
+        {
+          "channel": "HGTV (Germany)",
+          "tvg_id": "HGTV.de@SD",
+          "url": "http://46.244.99.71:8181/stream/18/index.m3u8",
+          "probe_signature": "34e4839885439739880135ac1c2cdf3936b57d41523eb4c99c6ff0b7fa1de41c",
+          "attempt": 1,
+          "status": "working",
+          "reason": "video_decoded",
+          "measured_resolution": {
+            "width": 1920,
+            "height": 1080
+          }
+        }
+      ],
+      "checked_at": "2026-12-17T06:27:42Z",
+      "last_working": {
+        "url": "http://46.244.99.71:8181/stream/18/index.m3u8",
+        "channel_key": "id:hgtv.de",
+        "checked_at": "2026-12-17T06:27:48Z"
+      },
+      "device_preferred_candidates": 1,
+      "measured_resolution": {
+        "width": 1920,
+        "height": 1080
+      },
+      "status": "working",
+      "selected_channel": "HGTV (Germany)",
+      "selected_tvg_id": "HGTV.de@SD",
+      "selected_quality": "1080p",
+      "selected_url": "http://46.244.99.71:8181/stream/18/index.m3u8",
+      "device_source_name_match": true,
+      "retained_last_working": false,
+      "selected_declared_quality": "SD/unknown",
+      "alternative_entries": []
     },
     {
       "name": "TLC English",
       "language": "eng",
       "candidate_count": 0,
       "attempts": [],
-      "checked_at": "2026-12-17T05:16:49Z",
+      "checked_at": "2026-12-17T06:27:42Z",
       "last_working": null,
+      "device_preferred_candidates": 0,
       "status": "not_found",
       "selected_channel": null,
       "selected_tvg_id": null,
       "selected_quality": null,
       "selected_url": null,
+      "device_source_name_match": false,
       "retained_last_working": false,
       "fallback_candidate_count": 0,
-      "fallback_status": "not_found"
+      "fallback_status": "not_found",
+      "alternative_entries": []
+    },
+    {
+      "name": "TLC Deutsch",
+      "language": "deu",
+      "candidate_count": 1,
+      "attempts": [
+        {
+          "channel": "TLC (Germany) (576p)",
+          "tvg_id": "TLC.de@SD",
+          "url": "https://wer.hopslan.com/tlcX/index.m3u8",
+          "probe_signature": "23266f5bff79a75aee24888f5c46e8de0b6088c2966338c32ddbafb2a9350f5b",
+          "attempt": 1,
+          "status": "failed",
+          "reason": "ffmpeg_exit_8",
+          "measured_resolution": null
+        },
+        {
+          "channel": "TLC (Germany) (576p)",
+          "tvg_id": "TLC.de@SD",
+          "url": "https://wer.hopslan.com/tlcX/index.m3u8",
+          "probe_signature": "23266f5bff79a75aee24888f5c46e8de0b6088c2966338c32ddbafb2a9350f5b",
+          "attempt": 2,
+          "status": "failed",
+          "reason": "ffmpeg_exit_8",
+          "measured_resolution": null
+        }
+      ],
+      "checked_at": "2026-12-17T06:27:43Z",
+      "last_working": null,
+      "device_preferred_candidates": 0,
+      "status": "unavailable",
+      "selected_channel": null,
+      "selected_tvg_id": null,
+      "selected_quality": null,
+      "selected_url": null,
+      "device_source_name_match": false,
+      "retained_last_working": false,
+      "fallback_candidate_count": 0,
+      "fallback_status": "not_found",
+      "alternative_entries": [
+        {
+          "name": "TLC (Germany) (576p)",
+          "tvg_id": "TLC.de@SD",
+          "source": "https://iptv-org.github.io/iptv/countries/de.m3u"
+        }
+      ]
     },
     {
       "name": "Fashion TV",
@@ -1156,7 +1575,8 @@
           "probe_signature": "24e3a930cc220d5d50a1108a36e33be60172da2f48d652e82cef466bc1eb6b1f",
           "attempt": 1,
           "status": "failed",
-          "reason": "ffmpeg_exit_8"
+          "reason": "ffmpeg_exit_8",
+          "measured_resolution": null
         },
         {
           "channel": "FashionTV Europe (1080p)",
@@ -1165,7 +1585,8 @@
           "probe_signature": "24e3a930cc220d5d50a1108a36e33be60172da2f48d652e82cef466bc1eb6b1f",
           "attempt": 2,
           "status": "failed",
-          "reason": "ffmpeg_exit_8"
+          "reason": "ffmpeg_exit_8",
+          "measured_resolution": null
         },
         {
           "channel": "Fashion TV",
@@ -1175,21 +1596,31 @@
           "attempt": 1,
           "status": "failed",
           "reason": "ffmpeg_exit_251",
+          "measured_resolution": null,
           "source": "fallback"
         }
       ],
-      "checked_at": "2026-12-17T05:16:49Z",
+      "checked_at": "2026-12-17T06:27:43Z",
       "last_working": null,
+      "device_preferred_candidates": 0,
       "status": "unavailable",
       "selected_channel": null,
       "selected_tvg_id": null,
       "selected_quality": null,
       "selected_url": null,
+      "device_source_name_match": false,
       "retained_last_working": false,
       "primary_status": "unavailable",
       "fallback_status": "unavailable",
       "fallback_candidate_count": 1,
-      "selected_source": "primary"
+      "selected_source": "primary",
+      "alternative_entries": [
+        {
+          "name": "FashionTV Europe (1080p)",
+          "tvg_id": "FashionTVEurope.fr@SD",
+          "source": "https://iptv-org.github.io/iptv/languages/eng.m3u"
+        }
+      ]
     },
     {
       "name": "BBC News",
@@ -1204,26 +1635,49 @@
           "attempt": 1,
           "status": "working",
           "reason": "video_decoded",
+          "measured_resolution": {
+            "width": 1280,
+            "height": 720
+          },
+          "source": "fallback"
+        },
+        {
+          "channel": "BBC News Ⓖ",
+          "tvg_id": "BBCNews.uk",
+          "url": "https://vs-hls-push-uk.live.fastly.md.bbci.co.uk/x=4/i=urn:bbc:pips:service:bbc_news_channel_hd/iptv_hd_abr_v1.m3u8",
+          "probe_signature": "60a1c6583fc925526e0797fddced63f4abeea6cdd56c3fda43178609ca4489d3",
+          "attempt": 1,
+          "status": "failed",
+          "reason": "ffmpeg_exit_8",
+          "measured_resolution": null,
           "source": "fallback"
         }
       ],
-      "checked_at": "2026-12-17T05:17:11Z",
+      "checked_at": "2026-12-17T06:27:55Z",
       "last_working": {
         "url": "https://vs-hls-push-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_news_channel_hd/t=3840/v=pv14/b=5070016/main.m3u8",
         "channel_key": "id:bbcnews.uk",
-        "checked_at": "2026-12-17T05:17:11Z"
+        "checked_at": "2026-12-17T06:27:59Z"
+      },
+      "device_preferred_candidates": 0,
+      "measured_resolution": {
+        "width": 1280,
+        "height": 720
       },
       "status": "working",
       "selected_channel": "BBC News",
       "selected_tvg_id": "BBCNews.uk",
-      "selected_quality": "SD/unknown",
+      "selected_quality": "720p",
       "selected_url": "https://vs-hls-push-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_news_channel_hd/t=3840/v=pv14/b=5070016/main.m3u8",
+      "device_source_name_match": false,
       "retained_last_working": false,
+      "selected_declared_quality": "SD/unknown",
       "primary_status": "not_found",
       "fallback_status": "working",
       "fallback_candidate_count": 2,
       "selected_source": "fallback",
-      "selected_source_url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8"
+      "selected_source_url": "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8",
+      "alternative_entries": []
     },
     {
       "name": "CNN",
@@ -1237,7 +1691,8 @@
           "probe_signature": "b0b29f69a34743b819df5a3b61d1e2c06f10c73db4f92c0c9e23b5d66857a8e7",
           "attempt": 1,
           "status": "failed",
-          "reason": "ffmpeg_exit_8"
+          "reason": "ffmpeg_exit_8",
+          "measured_resolution": null
         },
         {
           "channel": "CNN HD (720p) [Geo-blocked]",
@@ -1246,7 +1701,8 @@
           "probe_signature": "11a13f23a70c94e8915f50712b566c5d7094a2b2a9d98239b0e894228327338e",
           "attempt": 1,
           "status": "failed",
-          "reason": "ffmpeg_exit_8"
+          "reason": "ffmpeg_exit_8",
+          "measured_resolution": null
         },
         {
           "channel": "CNN International (1080p)",
@@ -1254,65 +1710,64 @@
           "url": "https://d3bp6dwmpbdajl.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-ury0meh5m4nzm/index.m3u8",
           "probe_signature": "4ddf469d774e815d38ac4f102e1fc26d2552e9942bc0082f6f2e73b93aca396e",
           "attempt": 1,
-          "status": "failed",
-          "reason": "ffmpeg_exit_183"
-        },
-        {
-          "channel": "CNN (720p)",
-          "tvg_id": "CNN.us@SD",
-          "url": "https://tvsen6.aynaott.com/cnn/index.m3u8",
-          "probe_signature": "b0b29f69a34743b819df5a3b61d1e2c06f10c73db4f92c0c9e23b5d66857a8e7",
-          "attempt": 2,
-          "status": "failed",
-          "reason": "ffmpeg_exit_8"
-        },
-        {
-          "channel": "CNN HD (720p) [Geo-blocked]",
-          "tvg_id": "CNN.us@HD",
-          "url": "http://212.5.144.156:8080/cnn/index.m3u8",
-          "probe_signature": "11a13f23a70c94e8915f50712b566c5d7094a2b2a9d98239b0e894228327338e",
-          "attempt": 2,
-          "status": "failed",
-          "reason": "ffmpeg_exit_8"
-        },
-        {
-          "channel": "CNN International (1080p)",
-          "tvg_id": "CNNInternational.us@Europe",
-          "url": "https://d3bp6dwmpbdajl.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-ury0meh5m4nzm/index.m3u8",
-          "probe_signature": "4ddf469d774e815d38ac4f102e1fc26d2552e9942bc0082f6f2e73b93aca396e",
-          "attempt": 2,
           "status": "working",
-          "reason": "video_decoded"
+          "reason": "video_decoded",
+          "measured_resolution": {
+            "width": 1920,
+            "height": 1080
+          }
         }
       ],
-      "checked_at": "2026-12-17T05:16:49Z",
+      "checked_at": "2026-12-17T06:27:43Z",
       "last_working": {
         "url": "https://d3bp6dwmpbdajl.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-ury0meh5m4nzm/index.m3u8",
         "channel_key": "id:cnninternational.us@europe",
-        "checked_at": "2026-12-17T05:17:03Z"
+        "checked_at": "2026-12-17T06:27:48Z"
+      },
+      "device_preferred_candidates": 0,
+      "measured_resolution": {
+        "width": 1920,
+        "height": 1080
       },
       "status": "working",
       "selected_channel": "CNN International (1080p)",
       "selected_tvg_id": "CNNInternational.us@Europe",
       "selected_quality": "1080p",
       "selected_url": "https://d3bp6dwmpbdajl.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-ury0meh5m4nzm/index.m3u8",
-      "retained_last_working": false
+      "device_source_name_match": false,
+      "retained_last_working": false,
+      "selected_declared_quality": "1080p",
+      "alternative_entries": [
+        {
+          "name": "CNN (720p)",
+          "tvg_id": "CNN.us@SD",
+          "source": "https://iptv-org.github.io/iptv/languages/eng.m3u"
+        },
+        {
+          "name": "CNN HD (720p) [Geo-blocked]",
+          "tvg_id": "CNN.us@HD",
+          "source": "https://iptv-org.github.io/iptv/languages/eng.m3u"
+        }
+      ]
     },
     {
       "name": "Really UK",
       "language": "eng",
       "candidate_count": 0,
       "attempts": [],
-      "checked_at": "2026-12-17T05:16:50Z",
+      "checked_at": "2026-12-17T06:27:46Z",
       "last_working": null,
+      "device_preferred_candidates": 0,
       "status": "not_found",
       "selected_channel": null,
       "selected_tvg_id": null,
       "selected_quality": null,
       "selected_url": null,
+      "device_source_name_match": false,
       "retained_last_working": false,
       "fallback_candidate_count": 0,
-      "fallback_status": "not_found"
+      "fallback_status": "not_found",
+      "alternative_entries": []
     },
     {
       "name": "Homeful TV",
@@ -1326,7 +1781,8 @@
           "probe_signature": "cc2955b2f733e24ad67da034f693b704680eedd7476fb2bf77552d915ef12456",
           "attempt": 1,
           "status": "failed",
-          "reason": "ffmpeg_exit_234"
+          "reason": "ffmpeg_exit_234",
+          "measured_resolution": null
         },
         {
           "channel": "Homeful US (1080p)",
@@ -1335,22 +1791,32 @@
           "probe_signature": "cc2955b2f733e24ad67da034f693b704680eedd7476fb2bf77552d915ef12456",
           "attempt": 2,
           "status": "failed",
-          "reason": "ffmpeg_exit_234"
+          "reason": "ffmpeg_exit_234",
+          "measured_resolution": null
         }
       ],
-      "checked_at": "2026-12-17T05:16:50Z",
+      "checked_at": "2026-12-17T06:27:47Z",
       "last_working": null,
+      "device_preferred_candidates": 0,
       "status": "unavailable",
       "selected_channel": null,
       "selected_tvg_id": null,
       "selected_quality": null,
       "selected_url": null,
+      "device_source_name_match": false,
       "retained_last_working": false,
       "fallback_candidate_count": 0,
-      "fallback_status": "not_found"
+      "fallback_status": "not_found",
+      "alternative_entries": [
+        {
+          "name": "Homeful US (1080p)",
+          "tvg_id": "Homeful.ca@US",
+          "source": "https://iptv-org.github.io/iptv/languages/eng.m3u"
+        }
+      ]
     }
   ],
   "stream_validation_enabled": true,
   "last_good_output_retained": false,
-  "note": "Video samples and mostly-black frames are checked from the runner only. This does not identify programme content or rights slates. A-Z is untested. Language is based on source classification, not speech analysis. Playback in Dubai and licensing are not guaranteed."
+  "note": "Video samples and mostly-black frames are checked from the runner only. This does not identify programme content or rights slates. A-Z and favorite alternatives are not guaranteed playable. Device preferences match source and title only, not a verified device URL. Language is based on source classification, not speech analysis. Playback in Dubai and licensing are not guaranteed."
 }
