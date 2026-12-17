@@ -1,4 +1,3 @@
-
 {
   "sources": [
     "https://iptv-org.github.io/iptv/countries/de.m3u",
@@ -260,7 +259,7 @@
   ],
   "minimum_channels": 1000,
   "request_timeout_seconds": 45,
-  "user_agent": "home-tv-playlist-builder/2.3",
+  "user_agent": "home-tv-playlist-builder/2.4",
   "stream_validation": {
     "enabled": true,
     "scope": "favorites",
@@ -272,15 +271,15 @@
     "retry_attempts": 2,
     "retry_delay_seconds": 3,
     "prefer_working_streams": true,
-    "prefer_previous_working_stream": true,
-    "retain_last_known_good": true,
-    "remove_failed_channels": false,
+    "prefer_previous_working_stream": false,
+    "retain_last_known_good": false,
+    "remove_failed_channels": true,
     "strict_language_matching": true,
     "require_configured_ids_for_regional_favorites": true,
     "quality_priority": [
-      "2160p",
       "1080p",
       "720p",
+      "2160p",
       "540p",
       "480p",
       "360p",
