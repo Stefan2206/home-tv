@@ -1,7 +1,7 @@
 {
   "status": "ok",
-  "started_at": "2026-12-25T01:21:56Z",
-  "finished_at": "2026-12-25T01:22:32Z",
+  "started_at": "2026-12-25T10:37:56Z",
+  "finished_at": "2026-12-25T10:38:56Z",
   "sources": [
     {
       "url": "https://iptv-org.github.io/iptv/countries/de.m3u",
@@ -30,12 +30,12 @@
     },
     {
       "url": "https://iptv-org.github.io/iptv/index.m3u",
-      "entries": 11464,
+      "entries": 11468,
       "status": "ok"
     },
     {
       "url": "https://iptv-org.github.io/iptv/index.category.m3u",
-      "entries": 12147,
+      "entries": 12151,
       "status": "ok"
     },
     {
@@ -52,9 +52,9 @@
     }
   ],
   "version": "2.5",
-  "source_entries": 29001,
-  "catalog_channels": 11336,
-  "original_catalog_channels": 11335,
+  "source_entries": 29009,
+  "catalog_channels": 11340,
+  "original_catalog_channels": 11339,
   "epg": {
     "sources": [
       {
@@ -90,7 +90,7 @@
       "https://epgshare01.online/epgshare01/epg_ripper_NZ1.xml.gz"
     ],
     "matched_catalog_channels": 104,
-    "matched_favorites": 14,
+    "matched_favorites": 13,
     "note": "ID-list match only; programme coverage in IPTVX must be checked."
   },
   "favorite_entries": [
@@ -165,20 +165,6 @@
       "group": "Favorites"
     },
     {
-      "name": "HSE Extra",
-      "source_name": "HSE Extra (1080p)",
-      "source_tvg_id": "HSEExtra.de@SD",
-      "exported_tvg_id": "HSE.Extra.de",
-      "group": "Favorites"
-    },
-    {
-      "name": "HSE Trend",
-      "source_name": "HSE Trend (576p)",
-      "source_tvg_id": "HSETrend.de@SD",
-      "exported_tvg_id": "HSETrend.de@SD",
-      "group": "Favorites"
-    },
-    {
       "name": "Kabel Eins",
       "source_name": "kabel eins",
       "source_tvg_id": "kabeleins.de@SD",
@@ -229,22 +215,22 @@
     },
     {
       "name": "CNN",
-      "source_name": "CNN HD (720p) [Geo-blocked]",
-      "source_tvg_id": "CNN.us@HD",
-      "exported_tvg_id": "CNN.us@HD",
+      "source_name": "CNN International (1080p)",
+      "source_tvg_id": "CNNInternational.us@Europe",
+      "exported_tvg_id": "CNNInternational.us@Europe",
       "group": "Favorites"
     }
   ],
-  "output_entries": 11372,
-  "favorite_alternative_entries": 16,
+  "output_entries": 11376,
+  "favorite_alternative_entries": 18,
   "favorites_device_source_match_runner_unverified": [
     "HGTV Deutsch"
   ],
-  "duplicate_candidates_removed": 17666,
+  "duplicate_candidates_removed": 17670,
   "resolution_counts": {
     "SD/unknown": 2432,
-    "1080p": 4028,
-    "720p": 3275,
+    "1080p": 4029,
+    "720p": 3278,
     "SD": 1442,
     "HD-unspecified": 149,
     "2160p": 10
@@ -260,8 +246,6 @@
     "WELT",
     "ARTE",
     "HSE",
-    "HSE Extra",
-    "HSE Trend",
     "Kabel Eins",
     "ProSieben",
     "sixx",
@@ -274,6 +258,8 @@
   "favorites_missing": [
     "SAT.1",
     "DMAX",
+    "HSE Extra",
+    "HSE Trend",
     "QVC",
     "QVC Style",
     "QVC Zwei",
@@ -299,6 +285,8 @@
   "favorites_excluded": [
     "SAT.1",
     "DMAX",
+    "HSE Extra",
+    "HSE Trend",
     "QVC",
     "QVC Style",
     "QVC Zwei",
@@ -324,8 +312,6 @@
     "WELT",
     "ARTE",
     "HSE",
-    "HSE Extra",
-    "HSE Trend",
     "Kabel Eins",
     "ProSieben",
     "sixx",
@@ -337,6 +323,8 @@
   "favorites_unavailable": [
     "SAT.1",
     "DMAX",
+    "HSE Extra",
+    "HSE Trend",
     "QVC",
     "QVC Style",
     "QVC Zwei",
@@ -373,11 +361,11 @@
           }
         }
       ],
-      "checked_at": "2026-12-25T01:21:57Z",
+      "checked_at": "2026-12-25T10:37:57Z",
       "last_working": {
         "url": "https://daserste-live.ard-mcdn.de/daserste/live/hls/int/master.m3u8",
         "channel_key": "id:daserste.de",
-        "checked_at": "2026-12-25T01:22:09Z"
+        "checked_at": "2026-12-25T10:38:17Z"
       },
       "device_preferred_candidates": 0,
       "measured_resolution": {
@@ -413,11 +401,11 @@
           }
         }
       ],
-      "checked_at": "2026-12-25T01:21:57Z",
+      "checked_at": "2026-12-25T10:37:57Z",
       "last_working": {
         "url": "https://dash4.antik.sk/live/test_zdf_avc_25p/playlist.m3u8",
         "channel_key": "id:zdf.de",
-        "checked_at": "2026-12-25T01:22:00Z"
+        "checked_at": "2026-12-25T10:38:01Z"
       },
       "device_preferred_candidates": 1,
       "measured_resolution": {
@@ -459,11 +447,11 @@
           }
         }
       ],
-      "checked_at": "2026-12-25T01:21:57Z",
+      "checked_at": "2026-12-25T10:37:57Z",
       "last_working": {
         "url": "https://dash4.antik.sk/live/test_drei_sat_tizen/playlist.m3u8",
         "channel_key": "id:3sat.de",
-        "checked_at": "2026-12-25T01:21:59Z"
+        "checked_at": "2026-12-25T10:38:01Z"
       },
       "device_preferred_candidates": 0,
       "measured_resolution": {
@@ -485,7 +473,7 @@
       "language": null,
       "candidate_count": 0,
       "attempts": [],
-      "checked_at": "2026-12-25T01:21:57Z",
+      "checked_at": "2026-12-25T10:37:57Z",
       "last_working": null,
       "device_preferred_candidates": 0,
       "status": "not_found",
@@ -518,11 +506,11 @@
           }
         }
       ],
-      "checked_at": "2026-12-25T01:21:57Z",
+      "checked_at": "2026-12-25T10:37:57Z",
       "last_working": {
         "url": "https://dash4.antik.sk/live/test_rtl_ger_tizen/playlist.m3u8",
         "channel_key": "id:rtl.de",
-        "checked_at": "2026-12-25T01:21:59Z"
+        "checked_at": "2026-12-25T10:38:01Z"
       },
       "device_preferred_candidates": 0,
       "measured_resolution": {
@@ -558,11 +546,11 @@
           }
         }
       ],
-      "checked_at": "2026-12-25T01:21:57Z",
+      "checked_at": "2026-12-25T10:37:57Z",
       "last_working": {
         "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/rtlzwei_ch/live.livx/playlist.m3u8",
         "channel_key": "id:rtlzwei.de@schweiz",
-        "checked_at": "2026-12-25T01:22:03Z"
+        "checked_at": "2026-12-25T10:38:06Z"
       },
       "device_preferred_candidates": 0,
       "measured_resolution": {
@@ -598,11 +586,11 @@
           }
         }
       ],
-      "checked_at": "2026-12-25T01:21:57Z",
+      "checked_at": "2026-12-25T10:37:57Z",
       "last_working": {
         "url": "https://dash4.antik.sk/live/test_vox_tizen/playlist.m3u8",
         "channel_key": "id:vox.de",
-        "checked_at": "2026-12-25T01:21:59Z"
+        "checked_at": "2026-12-25T10:38:01Z"
       },
       "device_preferred_candidates": 0,
       "measured_resolution": {
@@ -638,11 +626,11 @@
           }
         }
       ],
-      "checked_at": "2026-12-25T01:22:00Z",
+      "checked_at": "2026-12-25T10:38:01Z",
       "last_working": {
         "url": "https://dash4.antik.sk/live/test_ntv_tizen/playlist.m3u8",
         "channel_key": "id:ntv.de",
-        "checked_at": "2026-12-25T01:22:02Z"
+        "checked_at": "2026-12-25T10:38:05Z"
       },
       "device_preferred_candidates": 0,
       "measured_resolution": {
@@ -689,11 +677,11 @@
           }
         }
       ],
-      "checked_at": "2026-12-25T01:22:00Z",
+      "checked_at": "2026-12-25T10:38:01Z",
       "last_working": {
         "url": "https://s5.hopslan.com/N240/tracks-v1a1/rewind-150.m3u8",
         "channel_key": "id:welt.de",
-        "checked_at": "2026-12-25T01:22:02Z"
+        "checked_at": "2026-12-25T10:38:05Z"
       },
       "device_preferred_candidates": 0,
       "measured_resolution": {
@@ -729,11 +717,11 @@
           }
         }
       ],
-      "checked_at": "2026-12-25T01:22:00Z",
+      "checked_at": "2026-12-25T10:38:01Z",
       "last_working": {
         "url": "https://dash4.antik.sk/live/test_arte_avc_25p/playlist.m3u8",
         "channel_key": "id:arte.de",
-        "checked_at": "2026-12-25T01:22:02Z"
+        "checked_at": "2026-12-25T10:38:05Z"
       },
       "device_preferred_candidates": 1,
       "measured_resolution": {
@@ -782,7 +770,7 @@
           "measured_resolution": null
         }
       ],
-      "checked_at": "2026-12-25T01:22:00Z",
+      "checked_at": "2026-12-25T10:38:01Z",
       "last_working": null,
       "device_preferred_candidates": 0,
       "status": "unavailable",
@@ -821,11 +809,11 @@
           }
         }
       ],
-      "checked_at": "2026-12-25T01:22:02Z",
+      "checked_at": "2026-12-25T10:38:05Z",
       "last_working": {
         "url": "https://hse24.akamaized.net/hls/live/2006663/hse24/playlist.m3u8",
         "channel_key": "id:hse.de",
-        "checked_at": "2026-12-25T01:22:07Z"
+        "checked_at": "2026-12-25T10:38:21Z"
       },
       "device_preferred_candidates": 0,
       "measured_resolution": {
@@ -853,34 +841,44 @@
           "url": "https://hse24extra.akamaized.net/hls/live/2006596/hse24extra/playlist.m3u8",
           "probe_signature": "e58588e25bc5c2e24dbfbdeeb2c9afd4753de0df0ea3d3843ecfff184487510e",
           "attempt": 1,
-          "status": "working",
-          "reason": "video_decoded",
-          "measured_resolution": {
-            "width": 1920,
-            "height": 1080
-          }
+          "status": "failed",
+          "reason": "timeout",
+          "measured_resolution": null
+        },
+        {
+          "channel": "HSE Extra (1080p)",
+          "tvg_id": "HSEExtra.de@SD",
+          "url": "https://hse24extra.akamaized.net/hls/live/2006596/hse24extra/playlist.m3u8",
+          "probe_signature": "e58588e25bc5c2e24dbfbdeeb2c9afd4753de0df0ea3d3843ecfff184487510e",
+          "attempt": 2,
+          "status": "failed",
+          "reason": "timeout",
+          "measured_resolution": null
         }
       ],
-      "checked_at": "2026-12-25T01:22:02Z",
+      "checked_at": "2026-12-25T10:38:05Z",
       "last_working": {
         "url": "https://hse24extra.akamaized.net/hls/live/2006596/hse24extra/playlist.m3u8",
         "channel_key": "id:hseextra.de",
         "checked_at": "2026-12-25T01:22:08Z"
       },
       "device_preferred_candidates": 0,
-      "measured_resolution": {
-        "width": 1920,
-        "height": 1080
-      },
-      "status": "working",
-      "selected_channel": "HSE Extra (1080p)",
-      "selected_tvg_id": "HSEExtra.de@SD",
-      "selected_quality": "1080p",
-      "selected_url": "https://hse24extra.akamaized.net/hls/live/2006596/hse24extra/playlist.m3u8",
+      "status": "unavailable",
+      "selected_channel": null,
+      "selected_tvg_id": null,
+      "selected_quality": null,
+      "selected_url": null,
       "device_source_name_match": false,
       "retained_last_working": false,
-      "selected_declared_quality": "1080p",
-      "alternative_entries": []
+      "fallback_candidate_count": 0,
+      "fallback_status": "not_found",
+      "alternative_entries": [
+        {
+          "name": "HSE Extra (1080p)",
+          "tvg_id": "HSEExtra.de@SD",
+          "source": "https://iptv-org.github.io/iptv/countries/de.m3u"
+        }
+      ]
     },
     {
       "name": "HSE Trend",
@@ -893,34 +891,44 @@
           "url": "https://hse24trend.akamaized.net/hls/live/2006597/hse24trend/playlist.m3u8",
           "probe_signature": "a17e6c59fe1e15b4d5c90be177db0c90a531cae28057337c144a653731ecb262",
           "attempt": 1,
-          "status": "working",
-          "reason": "video_decoded",
-          "measured_resolution": {
-            "width": 1024,
-            "height": 576
-          }
+          "status": "failed",
+          "reason": "timeout",
+          "measured_resolution": null
+        },
+        {
+          "channel": "HSE Trend (576p)",
+          "tvg_id": "HSETrend.de@SD",
+          "url": "https://hse24trend.akamaized.net/hls/live/2006597/hse24trend/playlist.m3u8",
+          "probe_signature": "a17e6c59fe1e15b4d5c90be177db0c90a531cae28057337c144a653731ecb262",
+          "attempt": 2,
+          "status": "failed",
+          "reason": "timeout",
+          "measured_resolution": null
         }
       ],
-      "checked_at": "2026-12-25T01:22:03Z",
+      "checked_at": "2026-12-25T10:38:05Z",
       "last_working": {
         "url": "https://hse24trend.akamaized.net/hls/live/2006597/hse24trend/playlist.m3u8",
         "channel_key": "id:hsetrend.de",
         "checked_at": "2026-12-25T01:22:09Z"
       },
       "device_preferred_candidates": 0,
-      "measured_resolution": {
-        "width": 1024,
-        "height": 576
-      },
-      "status": "working",
-      "selected_channel": "HSE Trend (576p)",
-      "selected_tvg_id": "HSETrend.de@SD",
-      "selected_quality": "576p",
-      "selected_url": "https://hse24trend.akamaized.net/hls/live/2006597/hse24trend/playlist.m3u8",
+      "status": "unavailable",
+      "selected_channel": null,
+      "selected_tvg_id": null,
+      "selected_quality": null,
+      "selected_url": null,
       "device_source_name_match": false,
       "retained_last_working": false,
-      "selected_declared_quality": "576p",
-      "alternative_entries": []
+      "fallback_candidate_count": 0,
+      "fallback_status": "not_found",
+      "alternative_entries": [
+        {
+          "name": "HSE Trend (576p)",
+          "tvg_id": "HSETrend.de@SD",
+          "source": "https://iptv-org.github.io/iptv/countries/de.m3u"
+        }
+      ]
     },
     {
       "name": "Kabel Eins",
@@ -941,11 +949,11 @@
           }
         }
       ],
-      "checked_at": "2026-12-25T01:22:03Z",
+      "checked_at": "2026-12-25T10:38:06Z",
       "last_working": {
         "url": "https://dash4.antik.sk/live/test_kabel_eins_tizen/playlist.m3u8",
         "channel_key": "id:kabeleins.de",
-        "checked_at": "2026-12-25T01:22:05Z"
+        "checked_at": "2026-12-25T10:38:10Z"
       },
       "device_preferred_candidates": 1,
       "measured_resolution": {
@@ -981,11 +989,11 @@
           }
         }
       ],
-      "checked_at": "2026-12-25T01:22:05Z",
+      "checked_at": "2026-12-25T10:38:10Z",
       "last_working": {
         "url": "https://dash4.antik.sk/live/test_pro_sieben_tizen/playlist.m3u8",
         "channel_key": "id:prosieben.de",
-        "checked_at": "2026-12-25T01:22:08Z"
+        "checked_at": "2026-12-25T10:38:14Z"
       },
       "device_preferred_candidates": 0,
       "measured_resolution": {
@@ -1028,7 +1036,7 @@
           "measured_resolution": null
         }
       ],
-      "checked_at": "2026-12-25T01:22:08Z",
+      "checked_at": "2026-12-25T10:38:15Z",
       "last_working": {
         "url": "https://qvcde-live.akamaized.net/hls/live/2097104/qvc/master.m3u8",
         "channel_key": "id:qvc.de",
@@ -1078,7 +1086,7 @@
           "measured_resolution": null
         }
       ],
-      "checked_at": "2026-12-25T01:22:08Z",
+      "checked_at": "2026-12-25T10:38:15Z",
       "last_working": null,
       "device_preferred_candidates": 0,
       "status": "unavailable",
@@ -1124,7 +1132,7 @@
           "measured_resolution": null
         }
       ],
-      "checked_at": "2026-12-25T01:22:08Z",
+      "checked_at": "2026-12-25T10:38:17Z",
       "last_working": null,
       "device_preferred_candidates": 0,
       "status": "unavailable",
@@ -1149,7 +1157,7 @@
       "language": null,
       "candidate_count": 0,
       "attempts": [],
-      "checked_at": "2026-12-25T01:22:09Z",
+      "checked_at": "2026-12-25T10:38:21Z",
       "last_working": null,
       "device_preferred_candidates": 0,
       "status": "not_found",
@@ -1189,7 +1197,7 @@
           "measured_resolution": null
         }
       ],
-      "checked_at": "2026-12-25T01:22:09Z",
+      "checked_at": "2026-12-25T10:38:21Z",
       "last_working": null,
       "device_preferred_candidates": 0,
       "status": "unavailable",
@@ -1235,7 +1243,7 @@
           "measured_resolution": null
         }
       ],
-      "checked_at": "2026-12-25T01:22:10Z",
+      "checked_at": "2026-12-25T10:38:22Z",
       "last_working": null,
       "device_preferred_candidates": 0,
       "status": "unavailable",
@@ -1260,7 +1268,7 @@
       "language": null,
       "candidate_count": 0,
       "attempts": [],
-      "checked_at": "2026-12-25T01:22:12Z",
+      "checked_at": "2026-12-25T10:38:22Z",
       "last_working": null,
       "device_preferred_candidates": 0,
       "status": "not_found",
@@ -1279,7 +1287,7 @@
       "language": null,
       "candidate_count": 0,
       "attempts": [],
-      "checked_at": "2026-12-25T01:22:13Z",
+      "checked_at": "2026-12-25T10:38:22Z",
       "last_working": null,
       "device_preferred_candidates": 0,
       "status": "not_found",
@@ -1319,7 +1327,7 @@
           "measured_resolution": null
         }
       ],
-      "checked_at": "2026-12-25T01:22:13Z",
+      "checked_at": "2026-12-25T10:38:22Z",
       "last_working": null,
       "device_preferred_candidates": 0,
       "status": "unavailable",
@@ -1358,11 +1366,11 @@
           }
         }
       ],
-      "checked_at": "2026-12-25T01:22:14Z",
+      "checked_at": "2026-12-25T10:38:24Z",
       "last_working": {
         "url": "https://dash4.antik.sk/live/test_sixx_tizen/playlist.m3u8",
         "channel_key": "id:sixx.de",
-        "checked_at": "2026-12-25T01:22:16Z"
+        "checked_at": "2026-12-25T10:38:29Z"
       },
       "device_preferred_candidates": 0,
       "measured_resolution": {
@@ -1408,11 +1416,11 @@
           "measured_resolution": null
         }
       ],
-      "checked_at": "2026-12-25T01:22:14Z",
+      "checked_at": "2026-12-25T10:38:26Z",
       "last_working": {
         "url": "https://mediapackage-sky-hgtv-source.fullscreen.nz/index.m3u8",
         "channel_key": "id:hgtv.nz",
-        "checked_at": "2026-12-25T01:22:23Z"
+        "checked_at": "2026-12-25T10:38:34Z"
       },
       "device_preferred_candidates": 0,
       "measured_resolution": {
@@ -1461,7 +1469,7 @@
           "measured_resolution": null
         }
       ],
-      "checked_at": "2026-12-25T01:22:14Z",
+      "checked_at": "2026-12-25T10:38:26Z",
       "last_working": {
         "url": "http://46.244.99.71:8181/stream/18/index.m3u8",
         "channel_key": "id:hgtv.de",
@@ -1496,11 +1504,11 @@
           }
         }
       ],
-      "checked_at": "2026-12-25T01:22:14Z",
+      "checked_at": "2026-12-25T10:38:26Z",
       "last_working": {
         "url": "http://edge02.cdn.omxx.net/live/en/us/unit/tlc/index.m3u8",
         "channel_key": "id:tlc.us@east",
-        "checked_at": "2026-12-25T01:22:15Z"
+        "checked_at": "2026-12-25T10:38:28Z"
       },
       "device_preferred_candidates": 0,
       "measured_resolution": {
@@ -1543,7 +1551,7 @@
           "measured_resolution": null
         }
       ],
-      "checked_at": "2026-12-25T01:22:14Z",
+      "checked_at": "2026-12-25T10:38:28Z",
       "last_working": null,
       "device_preferred_candidates": 0,
       "status": "unavailable",
@@ -1580,7 +1588,7 @@
           "source": "fallback"
         }
       ],
-      "checked_at": "2026-12-25T01:22:15Z",
+      "checked_at": "2026-12-25T10:38:29Z",
       "last_working": null,
       "device_preferred_candidates": 0,
       "status": "not_found",
@@ -1627,11 +1635,11 @@
           "source": "fallback"
         }
       ],
-      "checked_at": "2026-12-25T01:22:24Z",
+      "checked_at": "2026-12-25T10:38:49Z",
       "last_working": {
         "url": "https://vs-hls-push-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_news_channel_hd/t=3840/v=pv14/b=5070016/main.m3u8",
         "channel_key": "id:bbcnews.uk",
-        "checked_at": "2026-12-25T01:22:25Z"
+        "checked_at": "2026-12-25T10:38:52Z"
       },
       "device_preferred_candidates": 0,
       "measured_resolution": {
@@ -1674,6 +1682,16 @@
           "url": "http://212.5.144.156:8080/cnn/index.m3u8",
           "probe_signature": "11a13f23a70c94e8915f50712b566c5d7094a2b2a9d98239b0e894228327338e",
           "attempt": 1,
+          "status": "failed",
+          "reason": "ffmpeg_exit_8",
+          "measured_resolution": null
+        },
+        {
+          "channel": "CNN International (1080p)",
+          "tvg_id": "CNNInternational.us@Europe",
+          "url": "https://d3bp6dwmpbdajl.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-ury0meh5m4nzm/index.m3u8",
+          "probe_signature": "4ddf469d774e815d38ac4f102e1fc26d2552e9942bc0082f6f2e73b93aca396e",
+          "attempt": 1,
           "status": "working",
           "reason": "video_decoded",
           "measured_resolution": {
@@ -1682,11 +1700,11 @@
           }
         }
       ],
-      "checked_at": "2026-12-25T01:22:16Z",
+      "checked_at": "2026-12-25T10:38:29Z",
       "last_working": {
-        "url": "http://212.5.144.156:8080/cnn/index.m3u8",
-        "channel_key": "id:cnn.us",
-        "checked_at": "2026-12-25T01:22:19Z"
+        "url": "https://d3bp6dwmpbdajl.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-ury0meh5m4nzm/index.m3u8",
+        "channel_key": "id:cnninternational.us@europe",
+        "checked_at": "2026-12-25T10:38:34Z"
       },
       "device_preferred_candidates": 0,
       "measured_resolution": {
@@ -1694,13 +1712,13 @@
         "height": 1080
       },
       "status": "working",
-      "selected_channel": "CNN HD (720p) [Geo-blocked]",
-      "selected_tvg_id": "CNN.us@HD",
+      "selected_channel": "CNN International (1080p)",
+      "selected_tvg_id": "CNNInternational.us@Europe",
       "selected_quality": "1080p",
-      "selected_url": "http://212.5.144.156:8080/cnn/index.m3u8",
+      "selected_url": "https://d3bp6dwmpbdajl.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-ury0meh5m4nzm/index.m3u8",
       "device_source_name_match": false,
       "retained_last_working": false,
-      "selected_declared_quality": "720p",
+      "selected_declared_quality": "1080p",
       "alternative_entries": [
         {
           "name": "CNN (720p)",
@@ -1708,8 +1726,8 @@
           "source": "https://iptv-org.github.io/iptv/languages/eng.m3u"
         },
         {
-          "name": "CNN International (1080p)",
-          "tvg_id": "CNNInternational.us@Europe",
+          "name": "CNN HD (720p) [Geo-blocked]",
+          "tvg_id": "CNN.us@HD",
           "source": "https://iptv-org.github.io/iptv/languages/eng.m3u"
         }
       ]
@@ -1719,7 +1737,7 @@
       "language": "eng",
       "candidate_count": 0,
       "attempts": [],
-      "checked_at": "2026-12-25T01:22:16Z",
+      "checked_at": "2026-12-25T10:38:30Z",
       "last_working": null,
       "device_preferred_candidates": 0,
       "status": "not_found",
@@ -1759,7 +1777,7 @@
           "measured_resolution": null
         }
       ],
-      "checked_at": "2026-12-25T01:22:17Z",
+      "checked_at": "2026-12-25T10:38:30Z",
       "last_working": null,
       "device_preferred_candidates": 0,
       "status": "unavailable",
