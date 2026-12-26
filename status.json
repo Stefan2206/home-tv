@@ -1,7 +1,7 @@
 {
   "status": "ok",
-  "started_at": "2026-12-25T20:35:32Z",
-  "finished_at": "2026-12-25T20:36:06Z",
+  "started_at": "2026-12-26T01:13:08Z",
+  "finished_at": "2026-12-26T01:13:40Z",
   "sources": [
     {
       "url": "https://iptv-org.github.io/iptv/countries/de.m3u",
@@ -15,7 +15,7 @@
     },
     {
       "url": "https://iptv-org.github.io/iptv/languages/eng.m3u",
-      "entries": 2971,
+      "entries": 2973,
       "status": "ok"
     },
     {
@@ -25,17 +25,17 @@
     },
     {
       "url": "https://iptv-org.github.io/iptv/countries/us.m3u",
-      "entries": 1561,
+      "entries": 1562,
       "status": "ok"
     },
     {
       "url": "https://iptv-org.github.io/iptv/index.m3u",
-      "entries": 11470,
+      "entries": 11482,
       "status": "ok"
     },
     {
       "url": "https://iptv-org.github.io/iptv/index.category.m3u",
-      "entries": 12153,
+      "entries": 12167,
       "status": "ok"
     },
     {
@@ -52,9 +52,9 @@
     }
   ],
   "version": "2.5",
-  "source_entries": 29015,
-  "catalog_channels": 11341,
-  "original_catalog_channels": 11340,
+  "source_entries": 29044,
+  "catalog_channels": 11354,
+  "original_catalog_channels": 11353,
   "epg": {
     "sources": [
       {
@@ -90,7 +90,7 @@
       "https://epgshare01.online/epgshare01/epg_ripper_NZ1.xml.gz"
     ],
     "matched_catalog_channels": 104,
-    "matched_favorites": 14,
+    "matched_favorites": 16,
     "note": "ID-list match only; programme coverage in IPTVX must be checked."
   },
   "favorite_entries": [
@@ -193,6 +193,20 @@
       "group": "Favorites"
     },
     {
+      "name": "Tele 5",
+      "source_name": "TELE 5 (576p)",
+      "source_tvg_id": "TELE5.de@SD",
+      "exported_tvg_id": "Tele.5.de",
+      "group": "Favorites"
+    },
+    {
+      "name": "VOXup",
+      "source_name": "Voxup (576p)",
+      "source_tvg_id": "Voxup.de@SD",
+      "exported_tvg_id": "VOXup.de",
+      "group": "Favorites"
+    },
+    {
       "name": "sixx",
       "source_name": "sixx",
       "source_tvg_id": "sixx.de@SD",
@@ -235,18 +249,18 @@
       "group": "Favorites"
     }
   ],
-  "output_entries": 11377,
-  "favorite_alternative_entries": 16,
+  "output_entries": 11390,
+  "favorite_alternative_entries": 14,
   "favorites_device_source_match_runner_unverified": [
     "HGTV Deutsch"
   ],
-  "duplicate_candidates_removed": 17675,
+  "duplicate_candidates_removed": 17691,
   "resolution_counts": {
-    "SD/unknown": 2432,
-    "1080p": 4031,
-    "720p": 3278,
-    "SD": 1441,
-    "HD-unspecified": 149,
+    "SD/unknown": 2403,
+    "1080p": 4055,
+    "720p": 3288,
+    "SD": 1451,
+    "HD-unspecified": 147,
     "2160p": 10
   },
   "favorites_found": [
@@ -264,6 +278,8 @@
     "HSE Trend",
     "Kabel Eins",
     "ProSieben",
+    "Tele 5",
+    "VOXup",
     "sixx",
     "HGTV English",
     "HGTV Deutsch",
@@ -278,8 +294,6 @@
     "QVC Style",
     "QVC Zwei",
     "Swiss 1",
-    "Tele 5",
-    "VOXup",
     "13th Street",
     "Animal Planet",
     "TeleZüri",
@@ -303,8 +317,6 @@
     "QVC Style",
     "QVC Zwei",
     "Swiss 1",
-    "Tele 5",
-    "VOXup",
     "13th Street",
     "Animal Planet",
     "TeleZüri",
@@ -328,6 +340,8 @@
     "HSE Trend",
     "Kabel Eins",
     "ProSieben",
+    "Tele 5",
+    "VOXup",
     "sixx",
     "HGTV English",
     "TLC English",
@@ -341,8 +355,6 @@
     "QVC Style",
     "QVC Zwei",
     "Swiss 1",
-    "Tele 5",
-    "VOXup",
     "13th Street",
     "Animal Planet",
     "TeleZüri",
@@ -373,11 +385,11 @@
           }
         }
       ],
-      "checked_at": "2026-12-25T20:35:34Z",
+      "checked_at": "2026-12-26T01:13:09Z",
       "last_working": {
         "url": "https://daserste-live.ard-mcdn.de/daserste/live/hls/int/master.m3u8",
         "channel_key": "id:daserste.de",
-        "checked_at": "2026-12-25T20:35:43Z"
+        "checked_at": "2026-12-26T01:13:18Z"
       },
       "device_preferred_candidates": 0,
       "measured_resolution": {
@@ -413,11 +425,11 @@
           }
         }
       ],
-      "checked_at": "2026-12-25T20:35:34Z",
+      "checked_at": "2026-12-26T01:13:09Z",
       "last_working": {
         "url": "https://dash4.antik.sk/live/test_zdf_avc_25p/playlist.m3u8",
         "channel_key": "id:zdf.de",
-        "checked_at": "2026-12-25T20:35:36Z"
+        "checked_at": "2026-12-26T01:13:11Z"
       },
       "device_preferred_candidates": 1,
       "measured_resolution": {
@@ -459,11 +471,11 @@
           }
         }
       ],
-      "checked_at": "2026-12-25T20:35:34Z",
+      "checked_at": "2026-12-26T01:13:09Z",
       "last_working": {
         "url": "https://dash4.antik.sk/live/test_drei_sat_tizen/playlist.m3u8",
         "channel_key": "id:3sat.de",
-        "checked_at": "2026-12-25T20:35:36Z"
+        "checked_at": "2026-12-26T01:13:11Z"
       },
       "device_preferred_candidates": 0,
       "measured_resolution": {
@@ -485,7 +497,7 @@
       "language": null,
       "candidate_count": 0,
       "attempts": [],
-      "checked_at": "2026-12-25T20:35:34Z",
+      "checked_at": "2026-12-26T01:13:09Z",
       "last_working": null,
       "device_preferred_candidates": 0,
       "status": "not_found",
@@ -518,11 +530,11 @@
           }
         }
       ],
-      "checked_at": "2026-12-25T20:35:34Z",
+      "checked_at": "2026-12-26T01:13:09Z",
       "last_working": {
         "url": "https://dash4.antik.sk/live/test_rtl_ger_tizen/playlist.m3u8",
         "channel_key": "id:rtl.de",
-        "checked_at": "2026-12-25T20:35:36Z"
+        "checked_at": "2026-12-26T01:13:11Z"
       },
       "device_preferred_candidates": 0,
       "measured_resolution": {
@@ -558,11 +570,11 @@
           }
         }
       ],
-      "checked_at": "2026-12-25T20:35:34Z",
+      "checked_at": "2026-12-26T01:13:09Z",
       "last_working": {
         "url": "https://r.eu.cdn-redge.media/livehls/oeu/mt/live/rtlzwei_ch/live.livx/playlist.m3u8",
         "channel_key": "id:rtlzwei.de@schweiz",
-        "checked_at": "2026-12-25T20:35:40Z"
+        "checked_at": "2026-12-26T01:13:15Z"
       },
       "device_preferred_candidates": 0,
       "measured_resolution": {
@@ -598,11 +610,11 @@
           }
         }
       ],
-      "checked_at": "2026-12-25T20:35:34Z",
+      "checked_at": "2026-12-26T01:13:09Z",
       "last_working": {
         "url": "https://dash4.antik.sk/live/test_vox_tizen/playlist.m3u8",
         "channel_key": "id:vox.de",
-        "checked_at": "2026-12-25T20:35:36Z"
+        "checked_at": "2026-12-26T01:13:11Z"
       },
       "device_preferred_candidates": 0,
       "measured_resolution": {
@@ -638,11 +650,11 @@
           }
         }
       ],
-      "checked_at": "2026-12-25T20:35:36Z",
+      "checked_at": "2026-12-26T01:13:12Z",
       "last_working": {
         "url": "https://dash4.antik.sk/live/test_ntv_tizen/playlist.m3u8",
         "channel_key": "id:ntv.de",
-        "checked_at": "2026-12-25T20:35:38Z"
+        "checked_at": "2026-12-26T01:13:14Z"
       },
       "device_preferred_candidates": 0,
       "measured_resolution": {
@@ -689,11 +701,11 @@
           }
         }
       ],
-      "checked_at": "2026-12-25T20:35:36Z",
+      "checked_at": "2026-12-26T01:13:12Z",
       "last_working": {
         "url": "https://s5.hopslan.com/N240/tracks-v1a1/rewind-150.m3u8",
         "channel_key": "id:welt.de",
-        "checked_at": "2026-12-25T20:35:38Z"
+        "checked_at": "2026-12-26T01:13:14Z"
       },
       "device_preferred_candidates": 0,
       "measured_resolution": {
@@ -729,11 +741,11 @@
           }
         }
       ],
-      "checked_at": "2026-12-25T20:35:36Z",
+      "checked_at": "2026-12-26T01:13:12Z",
       "last_working": {
         "url": "https://dash4.antik.sk/live/test_arte_avc_25p/playlist.m3u8",
         "channel_key": "id:arte.de",
-        "checked_at": "2026-12-25T20:35:39Z"
+        "checked_at": "2026-12-26T01:13:14Z"
       },
       "device_preferred_candidates": 1,
       "measured_resolution": {
@@ -782,7 +794,7 @@
           "measured_resolution": null
         }
       ],
-      "checked_at": "2026-12-25T20:35:36Z",
+      "checked_at": "2026-12-26T01:13:12Z",
       "last_working": null,
       "device_preferred_candidates": 0,
       "status": "unavailable",
@@ -821,11 +833,11 @@
           }
         }
       ],
-      "checked_at": "2026-12-25T20:35:38Z",
+      "checked_at": "2026-12-26T01:13:14Z",
       "last_working": {
         "url": "https://hse24.akamaized.net/hls/live/2006663/hse24/playlist.m3u8",
         "channel_key": "id:hse.de",
-        "checked_at": "2026-12-25T20:35:44Z"
+        "checked_at": "2026-12-26T01:13:21Z"
       },
       "device_preferred_candidates": 0,
       "measured_resolution": {
@@ -861,11 +873,11 @@
           }
         }
       ],
-      "checked_at": "2026-12-25T20:35:39Z",
+      "checked_at": "2026-12-26T01:13:14Z",
       "last_working": {
         "url": "https://hse24extra.akamaized.net/hls/live/2006596/hse24extra/playlist.m3u8",
         "channel_key": "id:hseextra.de",
-        "checked_at": "2026-12-25T20:35:45Z"
+        "checked_at": "2026-12-26T01:13:21Z"
       },
       "device_preferred_candidates": 0,
       "measured_resolution": {
@@ -901,11 +913,11 @@
           }
         }
       ],
-      "checked_at": "2026-12-25T20:35:39Z",
+      "checked_at": "2026-12-26T01:13:15Z",
       "last_working": {
         "url": "https://hse24trend.akamaized.net/hls/live/2006597/hse24trend/playlist.m3u8",
         "channel_key": "id:hsetrend.de",
-        "checked_at": "2026-12-25T20:35:46Z"
+        "checked_at": "2026-12-26T01:13:21Z"
       },
       "device_preferred_candidates": 0,
       "measured_resolution": {
@@ -941,11 +953,11 @@
           }
         }
       ],
-      "checked_at": "2026-12-25T20:35:40Z",
+      "checked_at": "2026-12-26T01:13:15Z",
       "last_working": {
         "url": "https://dash4.antik.sk/live/test_kabel_eins_tizen/playlist.m3u8",
         "channel_key": "id:kabeleins.de",
-        "checked_at": "2026-12-25T20:35:42Z"
+        "checked_at": "2026-12-26T01:13:18Z"
       },
       "device_preferred_candidates": 1,
       "measured_resolution": {
@@ -981,11 +993,11 @@
           }
         }
       ],
-      "checked_at": "2026-12-25T20:35:42Z",
+      "checked_at": "2026-12-26T01:13:18Z",
       "last_working": {
         "url": "https://dash4.antik.sk/live/test_pro_sieben_tizen/playlist.m3u8",
         "channel_key": "id:prosieben.de",
-        "checked_at": "2026-12-25T20:35:44Z"
+        "checked_at": "2026-12-26T01:13:20Z"
       },
       "device_preferred_candidates": 0,
       "measured_resolution": {
@@ -1028,7 +1040,7 @@
           "measured_resolution": null
         }
       ],
-      "checked_at": "2026-12-25T20:35:43Z",
+      "checked_at": "2026-12-26T01:13:18Z",
       "last_working": {
         "url": "https://qvcde-live.akamaized.net/hls/live/2097104/qvc/master.m3u8",
         "channel_key": "id:qvc.de",
@@ -1078,7 +1090,7 @@
           "measured_resolution": null
         }
       ],
-      "checked_at": "2026-12-25T20:35:44Z",
+      "checked_at": "2026-12-26T01:13:20Z",
       "last_working": null,
       "device_preferred_candidates": 0,
       "status": "unavailable",
@@ -1124,7 +1136,7 @@
           "measured_resolution": null
         }
       ],
-      "checked_at": "2026-12-25T20:35:44Z",
+      "checked_at": "2026-12-26T01:13:21Z",
       "last_working": null,
       "device_preferred_candidates": 0,
       "status": "unavailable",
@@ -1149,7 +1161,7 @@
       "language": null,
       "candidate_count": 0,
       "attempts": [],
-      "checked_at": "2026-12-25T20:35:45Z",
+      "checked_at": "2026-12-26T01:13:21Z",
       "last_working": null,
       "device_preferred_candidates": 0,
       "status": "not_found",
@@ -1171,43 +1183,37 @@
         {
           "channel": "TELE 5 (576p)",
           "tvg_id": "TELE5.de@SD",
-          "url": "https://wer.hopslan.com/tele5X/index.m3u8",
-          "probe_signature": "b2959a5a0b029cd4da2c90411d2caa23fc3b45cf8787af8464f34c2c381417de",
+          "url": "https://w1.hopslan.com/TELE50/tracks-v1a1/mono.m3u8",
+          "probe_signature": "5c764feebf8d8f4d8c0962cc11b0e187a02e56e5d7598d24157d48de0299d68a",
           "attempt": 1,
-          "status": "failed",
-          "reason": "ffmpeg_exit_8",
-          "measured_resolution": null
-        },
-        {
-          "channel": "TELE 5 (576p)",
-          "tvg_id": "TELE5.de@SD",
-          "url": "https://wer.hopslan.com/tele5X/index.m3u8",
-          "probe_signature": "b2959a5a0b029cd4da2c90411d2caa23fc3b45cf8787af8464f34c2c381417de",
-          "attempt": 2,
-          "status": "failed",
-          "reason": "ffmpeg_exit_8",
-          "measured_resolution": null
+          "status": "working",
+          "reason": "video_decoded",
+          "measured_resolution": {
+            "width": 720,
+            "height": 576
+          }
         }
       ],
-      "checked_at": "2026-12-25T20:35:45Z",
-      "last_working": null,
+      "checked_at": "2026-12-26T01:13:22Z",
+      "last_working": {
+        "url": "https://w1.hopslan.com/TELE50/tracks-v1a1/mono.m3u8",
+        "channel_key": "id:tele5.de",
+        "checked_at": "2026-12-26T01:13:24Z"
+      },
       "device_preferred_candidates": 0,
-      "status": "unavailable",
-      "selected_channel": null,
-      "selected_tvg_id": null,
-      "selected_quality": null,
-      "selected_url": null,
+      "measured_resolution": {
+        "width": 720,
+        "height": 576
+      },
+      "status": "working",
+      "selected_channel": "TELE 5 (576p)",
+      "selected_tvg_id": "TELE5.de@SD",
+      "selected_quality": "576p",
+      "selected_url": "https://w1.hopslan.com/TELE50/tracks-v1a1/mono.m3u8",
       "device_source_name_match": false,
       "retained_last_working": false,
-      "fallback_candidate_count": 0,
-      "fallback_status": "not_found",
-      "alternative_entries": [
-        {
-          "name": "TELE 5 (576p)",
-          "tvg_id": "TELE5.de@SD",
-          "source": "https://iptv-org.github.io/iptv/countries/de.m3u"
-        }
-      ]
+      "selected_declared_quality": "576p",
+      "alternative_entries": []
     },
     {
       "name": "VOXup",
@@ -1217,50 +1223,44 @@
         {
           "channel": "Voxup (576p)",
           "tvg_id": "Voxup.de@SD",
-          "url": "https://wer.hopslan.com/5/index.m3u8",
-          "probe_signature": "69c5020767f8a89c833c636e3ce78178f5f46fc9a1778b45b22c3fdbf4344183",
+          "url": "https://w1.hopslan.com/VOXup0/tracks-v1a1/mono.m3u8",
+          "probe_signature": "4ee43024711e3642510593def84ddda0f5cf0a2a59b99397a284626dad65c95c",
           "attempt": 1,
-          "status": "failed",
-          "reason": "ffmpeg_exit_8",
-          "measured_resolution": null
-        },
-        {
-          "channel": "Voxup (576p)",
-          "tvg_id": "Voxup.de@SD",
-          "url": "https://wer.hopslan.com/5/index.m3u8",
-          "probe_signature": "69c5020767f8a89c833c636e3ce78178f5f46fc9a1778b45b22c3fdbf4344183",
-          "attempt": 2,
-          "status": "failed",
-          "reason": "ffmpeg_exit_8",
-          "measured_resolution": null
+          "status": "working",
+          "reason": "video_decoded",
+          "measured_resolution": {
+            "width": 720,
+            "height": 576
+          }
         }
       ],
-      "checked_at": "2026-12-25T20:35:46Z",
-      "last_working": null,
+      "checked_at": "2026-12-26T01:13:22Z",
+      "last_working": {
+        "url": "https://w1.hopslan.com/VOXup0/tracks-v1a1/mono.m3u8",
+        "channel_key": "id:voxup.de",
+        "checked_at": "2026-12-26T01:13:24Z"
+      },
       "device_preferred_candidates": 0,
-      "status": "unavailable",
-      "selected_channel": null,
-      "selected_tvg_id": null,
-      "selected_quality": null,
-      "selected_url": null,
+      "measured_resolution": {
+        "width": 720,
+        "height": 576
+      },
+      "status": "working",
+      "selected_channel": "Voxup (576p)",
+      "selected_tvg_id": "Voxup.de@SD",
+      "selected_quality": "576p",
+      "selected_url": "https://w1.hopslan.com/VOXup0/tracks-v1a1/mono.m3u8",
       "device_source_name_match": false,
       "retained_last_working": false,
-      "fallback_candidate_count": 0,
-      "fallback_status": "not_found",
-      "alternative_entries": [
-        {
-          "name": "Voxup (576p)",
-          "tvg_id": "Voxup.de@SD",
-          "source": "https://iptv-org.github.io/iptv/countries/de.m3u"
-        }
-      ]
+      "selected_declared_quality": "576p",
+      "alternative_entries": []
     },
     {
       "name": "13th Street",
       "language": null,
       "candidate_count": 0,
       "attempts": [],
-      "checked_at": "2026-12-25T20:35:48Z",
+      "checked_at": "2026-12-26T01:13:24Z",
       "last_working": null,
       "device_preferred_candidates": 0,
       "status": "not_found",
@@ -1279,7 +1279,7 @@
       "language": null,
       "candidate_count": 0,
       "attempts": [],
-      "checked_at": "2026-12-25T20:35:48Z",
+      "checked_at": "2026-12-26T01:13:24Z",
       "last_working": null,
       "device_preferred_candidates": 0,
       "status": "not_found",
@@ -1319,7 +1319,7 @@
           "measured_resolution": null
         }
       ],
-      "checked_at": "2026-12-25T20:35:48Z",
+      "checked_at": "2026-12-26T01:13:24Z",
       "last_working": null,
       "device_preferred_candidates": 0,
       "status": "unavailable",
@@ -1358,11 +1358,11 @@
           }
         }
       ],
-      "checked_at": "2026-12-25T20:35:49Z",
+      "checked_at": "2026-12-26T01:13:24Z",
       "last_working": {
         "url": "https://dash4.antik.sk/live/test_sixx_tizen/playlist.m3u8",
         "channel_key": "id:sixx.de",
-        "checked_at": "2026-12-25T20:35:52Z"
+        "checked_at": "2026-12-26T01:13:27Z"
       },
       "device_preferred_candidates": 0,
       "measured_resolution": {
@@ -1408,11 +1408,11 @@
           "measured_resolution": null
         }
       ],
-      "checked_at": "2026-12-25T20:35:49Z",
+      "checked_at": "2026-12-26T01:13:24Z",
       "last_working": {
         "url": "https://mediapackage-sky-hgtv-source.fullscreen.nz/index.m3u8",
         "channel_key": "id:hgtv.nz",
-        "checked_at": "2026-12-25T20:35:59Z"
+        "checked_at": "2026-12-26T01:13:31Z"
       },
       "device_preferred_candidates": 0,
       "measured_resolution": {
@@ -1461,7 +1461,7 @@
           "measured_resolution": null
         }
       ],
-      "checked_at": "2026-12-25T20:35:49Z",
+      "checked_at": "2026-12-26T01:13:25Z",
       "last_working": {
         "url": "http://46.244.99.71:8181/stream/18/index.m3u8",
         "channel_key": "id:hgtv.de",
@@ -1496,11 +1496,11 @@
           }
         }
       ],
-      "checked_at": "2026-12-25T20:35:50Z",
+      "checked_at": "2026-12-26T01:13:25Z",
       "last_working": {
         "url": "http://edge02.cdn.omxx.net/live/en/us/unit/tlc/index.m3u8",
         "channel_key": "id:tlc.us@east",
-        "checked_at": "2026-12-25T20:35:51Z"
+        "checked_at": "2026-12-26T01:13:27Z"
       },
       "device_preferred_candidates": 0,
       "measured_resolution": {
@@ -1543,7 +1543,7 @@
           "measured_resolution": null
         }
       ],
-      "checked_at": "2026-12-25T20:35:50Z",
+      "checked_at": "2026-12-26T01:13:27Z",
       "last_working": null,
       "device_preferred_candidates": 0,
       "status": "unavailable",
@@ -1580,7 +1580,7 @@
           "source": "fallback"
         }
       ],
-      "checked_at": "2026-12-25T20:35:51Z",
+      "checked_at": "2026-12-26T01:13:27Z",
       "last_working": null,
       "device_preferred_candidates": 0,
       "status": "not_found",
@@ -1627,11 +1627,11 @@
           "source": "fallback"
         }
       ],
-      "checked_at": "2026-12-25T20:36:00Z",
+      "checked_at": "2026-12-26T01:13:32Z",
       "last_working": {
         "url": "https://vs-hls-push-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_news_channel_hd/t=3840/v=pv14/b=5070016/main.m3u8",
         "channel_key": "id:bbcnews.uk",
-        "checked_at": "2026-12-25T20:36:01Z"
+        "checked_at": "2026-12-26T01:13:33Z"
       },
       "device_preferred_candidates": 0,
       "measured_resolution": {
@@ -1682,11 +1682,11 @@
           }
         }
       ],
-      "checked_at": "2026-12-25T20:35:52Z",
+      "checked_at": "2026-12-26T01:13:27Z",
       "last_working": {
         "url": "http://212.5.144.156:8080/cnn/index.m3u8",
         "channel_key": "id:cnn.us",
-        "checked_at": "2026-12-25T20:35:57Z"
+        "checked_at": "2026-12-26T01:13:31Z"
       },
       "device_preferred_candidates": 0,
       "measured_resolution": {
@@ -1719,7 +1719,7 @@
       "language": "eng",
       "candidate_count": 0,
       "attempts": [],
-      "checked_at": "2026-12-25T20:35:52Z",
+      "checked_at": "2026-12-26T01:13:28Z",
       "last_working": null,
       "device_preferred_candidates": 0,
       "status": "not_found",
@@ -1759,7 +1759,7 @@
           "measured_resolution": null
         }
       ],
-      "checked_at": "2026-12-25T20:35:52Z",
+      "checked_at": "2026-12-26T01:13:28Z",
       "last_working": null,
       "device_preferred_candidates": 0,
       "status": "unavailable",
